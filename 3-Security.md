@@ -31,5 +31,26 @@ Passphrase(s) must be stored in a compiled module with :
 
 If one of these protections is missing, `cipherl` application will fail to start.
 
+### `cipherl_passphrase`behavior
+
+### Provide passphrase module to `cipherl`
+
+### Hide or remove debug infos
+
+Goal is to avoid an attacker to easily reconstruct code source of the module.
+
+* Hide debug infos
+
+Debug infos can be crypted by using a [`.erlang.crypt` file](https://www.erlang.org/doc/man/beam_lib.html#.erlang.crypt) in current directory or in `HOME` of current user.
+
+Note : do not forget to add `.erlang.crypt` file to your `.gitignore` !!! ;>)
+
+* Remove debug infos
+
+Add `+debug_info` to `erlc` options. 
+
+- On erlang.mk variable : ERLC_OPTS
+
+
 
 
