@@ -19,4 +19,9 @@ Note that `vm.args`in sample of project contains this start option.
 
 **Removing restricted shell is a serious breach in security. You are aware. Do not blame `cipherl` if you do this...**
 
+## Private key passphrase
+
+It is strongly recommanded to use a private key protected with a passphrase.
+
+
 
