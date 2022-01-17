@@ -21,7 +21,15 @@ Note that `vm.args`in sample of project contains this start option.
 
 ## Private key passphrase
 
-It is strongly recommanded to use a private key protected with a passphrase.
+It is strongly recommanded to use private key(s) protected with a passphrase.
+
+Passphrase(s) must be stored in a compiled module with : 
+
+* a behaviour `cipherl_passphrase`
+* module name provided in config to `cipherl` application
+* either debug infos removed from BEAM file, or debug infos crypted.
+
+If one of these protections is missing, `cipherl` application will fail to start.
 
 
 
