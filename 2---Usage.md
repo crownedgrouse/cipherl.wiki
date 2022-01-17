@@ -53,7 +53,7 @@ Functions to be used to treat received message (1st argument : the `cipherl_msg`
 
 `verify(#cipherl_msg{}) -> boolean().`
 
-* `decrypt/1` : **Not recommanded. For debugging purpose only, use it at your own risk !**. Decrypt only the payload, but do not verify signature. `cipherl` will raise a logger warning for each use of a this function.
+* `decrypt/1` : **Not recommanded. For debugging purpose only, use it at your own risk !**. Decrypt only the payload, but do not verify signature. This function will be available only by compiling project with macro `debug` (i.e compile option `erlc -Ddebug ...`.
 
 `decrypt(#cipherl_msg{}) -> any().`
                  
