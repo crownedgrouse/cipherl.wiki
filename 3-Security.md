@@ -13,7 +13,7 @@ This is required mainly to avoid any human attempts for fraud.
 
 `cipherl_rs` redirect sending functions `cipherl:xxxxx/y' to `erlang:xxxxx/y' equivalents. This imply that message sending is still allowed but unencrypted and not signed. It is up to your application to reject unciphered messages, or allow only some non sensitive messages.
 
-Erlang node must be started using `-stdlib restricted_shell cipherl_rs` (or your own restricted shell) to achieve this.
+Erlang node must be started using `-stdlib restricted_shell cipherl_rs` (or your own restricted shell callback) to achieve this.
 
 Be aware that `vm.args`in sample of project contains this start option.
 
