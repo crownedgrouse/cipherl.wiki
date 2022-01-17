@@ -27,6 +27,7 @@ A `cipherl` message is a record named `cipherl_msg`. It is a message like any me
 
 ```erlang
 -record(cipherl_msg, {node :: atom(), payload :: <<>> , signed :: <<>>}).
+
 receive 
      CipherMsg when is_record(CipherMsg, cipherl_msg) 
          -> case cipherl:decipher(CipherMsg) of
@@ -37,3 +38,10 @@ receive
 end.
 ```
 Note : `cipherl` is returning `{cipherl_error, ...}` as `{error, ...}` could be a valid message from sender ... This to avoid any confusion.
+
+Functions to be used to treat received message (1st argument : the `cipherl_msg`) : 
+
+* `decipher/1` : Recommanded function. Uncrypt *and* verify that sender node is the signer.
+* `decipher/2` : Same than decipher/2, but with second argument a boolean for error returned as a tuple (true, and default) or exception raised on error (false).
+* `verify/1` : Verify only
+* `decrypt/1` : *Not recommanded. For debugging purpose only ! Use it at your own risk*. Decrypt only the payload, but do not verify signature. Logger will raise a warning for each use of a this function.
