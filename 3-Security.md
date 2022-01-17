@@ -15,7 +15,7 @@ This is required mainly to avoid any human attempts for fraud.
 
 Erlang node must be started using `-stdlib restricted_shell cipherl_rs` (or your own restricted shell callback) to achieve this.
 
-Be aware that `vm.args`in sample of project contains this start option.
+Note that `vm.args`in sample of project contains this start option.
 
 **Removing restricted shell is a serious breach in security. You are aware. Do not blame `cipherl` if you do this...**
 
