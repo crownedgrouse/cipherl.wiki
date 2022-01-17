@@ -11,7 +11,7 @@
 * send_nosuspend/2
 * send_nosuspend/3
 
-Return is the same than Erlang's ones, except if an error occurs. In such case `{error, ReasonAtom}` is returned.
+Return is the same than Erlang's ones, except if an error occurs. In such case `{cipherl_error, ReasonAtom}` is returned.
 
 Possible reasons and associated atoms : 
 
