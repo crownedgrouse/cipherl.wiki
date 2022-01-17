@@ -2,7 +2,7 @@
 
 ## Shell
 
-Always use cipherl with a restricted shell !
+***Always use cipherl with a restricted shell !***
 
 Why ? Because any remote shell could otherwise send message from a node using its signature.
 This is required mainly to avoid any human attempts for fraud.
