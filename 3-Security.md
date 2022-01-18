@@ -21,7 +21,7 @@ Note that `vm.args`in sample of project contains this start option.
 
 ## Private key passphrase
 
-It is strongly recommanded to use private key(s) protected with a passphrase.
+***It is strongly recommanded to use private key(s) protected with a passphrase.***
 
 Passphrase(s) must be stored in a compiled module with : 
 
