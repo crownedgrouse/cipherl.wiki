@@ -26,10 +26,10 @@ It is strongly recommanded to use private key(s) protected with a passphrase.
 Passphrase(s) must be stored in a compiled module with : 
 
 * a behaviour `cipherl_passphrase`
-* module name provided in config to `cipherl` application
 * either debug infos removed from BEAM file, or debug infos crypted.
 
-If one of these protections is missing, `cipherl` application will fail to start.
+
+Module name must be provided in config to `cipherl` application, but if one of upper constraint is missing, `cipherl` application will fail to start.
 
 ### `cipherl_passphrase`behavior
 
