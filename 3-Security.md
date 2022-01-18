@@ -43,13 +43,19 @@ Goal is to avoid an attacker to easily reconstruct code source of the module.
 
 Debug infos can be crypted by using a [`.erlang.crypt` file](https://www.erlang.org/doc/man/beam_lib.html#.erlang.crypt) in current directory or in `HOME` of current user.
 
-Note : do not forget to add `.erlang.crypt` file to your `.gitignore` !!! ;>)
+*Note : do not forget to add `.erlang.crypt` file to your `.gitignore` !!! ;>)*
+
+Example for a module called `cipherl_pw` : 
+```erlang
+[{debug_info, des3_cbc, cipherl_pw, "qsdliLHJFlkdk$sdkukdKKUSDKSDDKSDKDG!#"}].
+```
 
 * Remove debug infos
 
 Add `+debug_info` to `erlc` options. 
 
-- On erlang.mk variable : ERLC_OPTS
+- erlang.mk : with variable `ERLC_OPTS`
+- rebar3 : 
 
 
 
