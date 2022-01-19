@@ -1,15 +1,27 @@
 # Usage
 
+## Allow nodes
+
+Each application on a local node, and using `cipherl`, can allow which node can send a message to it.
+By default : none.
+
+This default behavior can be changed if node names are not known in advance.
+
+* `allow/1` : Allow all nodes (true), or a list of nodes, or disable all nodes (false).
+
+`allow(boolean() | list()) -> boolean().`
+   
+
 ## Send messages
 
 `cipherl` is exporting functions with same name and use than `erlang` module : 
 
-* send/2
-* send/3
-* send_after/2
-* send_after/3
-* send_nosuspend/2
-* send_nosuspend/3
+* `send/2`
+* `send/3`
+* `send_after/2`
+* `send_after/3`
+* `send_nosuspend/2`
+* `send_nosuspend/3`
 
 Return is the same than Erlang's ones, except if an error occurs. In such case `{cipherl_error, ReasonAtom}` is returned.
 
