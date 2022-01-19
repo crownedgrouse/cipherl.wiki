@@ -41,7 +41,7 @@ Goal is to avoid an attacker to easily reconstruct code source of the module.
 
 * Hide debug infos
 
-Debug infos can be crypted by using a [`.erlang.crypt` file](https://www.erlang.org/doc/man/beam_lib.html#.erlang.crypt) in current directory or in `HOME` of current user.
+Debug infos can be crypted by using a [`.erlang.crypt` file](https://www.erlang.org/doc/man/beam_lib.html#.erlang.crypt) in current directory or in `HOME` of current user, at compile time.
 
 *Note : do not forget to add `.erlang.crypt` file to your `.gitignore` !!! ;>)*
 
