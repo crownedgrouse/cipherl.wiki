@@ -1,17 +1,5 @@
 # Usage
 
-## Allow nodes
-
-Each application on a local node, and using `cipherl`, can allow which node can send a message to it.
-By default : none.
-
-This default behavior can be changed if node names are not known in advance.
-
-* `allow/1` : Allow all nodes (true), or a list of nodes, or disable all nodes (false).
-
-`allow(boolean() | list()) -> boolean().`
-   
-
 ## Send messages
 
 `cipherl` is exporting functions with same name and use than `erlang` module : 
