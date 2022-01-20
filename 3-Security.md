@@ -1,5 +1,8 @@
 # Security
 
+General security is based on the fact an attacker do not have access to private key and also to passphase module (see hereafter).
+As for any security scheme, if a private key is stolen, there is no more security.
+
 ## Shell
 
 ***Always use cipherl with a restricted shell !***
@@ -13,9 +16,11 @@ This is required mainly to avoid any human attempts for fraud.
 
 `cipherl_rs` redirect sending functions `cipherl:xxxxx/y' to `erlang:xxxxx/y' equivalents. This imply that message sending is still allowed but unencrypted and not signed. It is up to your application to reject unciphered messages, or allow only some non sensitive messages.
 
+This module also disable any access to disk (modules : `file`, ), this to avoid any attempt to steal private key by an attacker connected via a remode Erlang shell.
+
 Erlang node must be started using `-stdlib restricted_shell cipherl_rs` (or your own restricted shell callback) to achieve this.
 
-Note that `vm.args`in sample of project contains this start option.
+Note that `vm.args` in sample of project contains this start option.
 
 **Removing restricted shell is a serious breach in security. You are aware. Do not blame `cipherl` if you do this...**
 
