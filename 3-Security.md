@@ -16,7 +16,7 @@ This is required mainly to avoid any human attempts for fraud.
 
 `cipherl_rs` redirect sending functions `cipherl:xxxxx/y' to `erlang:xxxxx/y' equivalents. This imply that message sending is still allowed but unencrypted and not signed. It is up to your application to reject unciphered messages, or allow only some non sensitive messages.
 
-This module also disable any access to disk (modules : `os`, `file`, `ftp`, `http*`, `gen_sctp` ...) and some functions (`open_port` ...) , this to avoid any attempt to steal private key by an attacker connected via a remode Erlang shell.
+This module also disable any access to disk (modules : `os`, `file`, `ftp`, `http*`, `gen_sctp` ...) and some functions (`open_port` ...) , this to avoid any attempt to steal (or read) private key by an attacker connected via a remode Erlang shell.
 
 Erlang node must be started using `-stdlib restricted_shell cipherl_rs` (or your own restricted shell callback) to achieve this.
 
