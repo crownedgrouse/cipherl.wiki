@@ -59,9 +59,9 @@ Example for a module called `cipherl_pw` :
 
 * Remove debug infos
 
-Add `+debug_info` to `erlc` options. 
+Remove `+debug_info` to `erlc` options. 
 
-- erlang.mk : with variable `ERLC_OPTS`
+- erlang.mk : by redefining `ERLC_OPTS`
 - rebar3 : 
 
 
