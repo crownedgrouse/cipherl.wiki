@@ -34,3 +34,5 @@ Recipient ask to local *cipherl* to verify signature and return decrypted payloa
 
 Crypted payload contains a monotonic nonce that must be increasing from former one, stored on recipient node side. If signature is valid and nonce higher (and not equal) than former one, this new nonce becomes new reference.
 
+Crypted payload contains also a mandatory non empty random seed, to make fraudulent decrypt attempts more complex. An empty seed in payload after decrypting will be considered a security issue and real message not delivered.
+
