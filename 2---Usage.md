@@ -37,7 +37,7 @@ receive
             end 
 end.
 ```
-Note : `cipherl` is returning `{cipherl_error, ...}` as `{error, ...}` could be a valid message from sender ... This to avoid any confusion.
+Note : `cipherl` is returning `{cipherl_error, ...}` as `{error, ...}` could be a valid message from sender ... This to avoid any confusion (See also `decipher/2` for exception instead error tuple).
 
 Functions to be used to treat received message (1st argument : the `cipherl_msg`) : 
 
