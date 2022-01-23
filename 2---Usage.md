@@ -65,5 +65,5 @@ Be aware that `rpc` module is part of Erlang kernel and cannot be removed from a
 
 ***It is up to you to accept, or not crypted messages coming from local node.***
 
-Note: an application config option `local_node` set to `true` is mandatory to allow this. Be aware that default is `false` and `cipherl` will refuse to send and decrypt messages of local node in such case.
+Note: an application config option `local_node` set to `true` is mandatory to allow this. Be aware that default is `false` and `cipherl` will refuse to send and decrypt messages of local node in such case (error `disabled_node`).
                  
