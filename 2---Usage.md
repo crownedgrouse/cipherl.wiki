@@ -64,4 +64,6 @@ Payload message is containing (supposed) sender node. Once signature verified, s
 Be aware that `rpc` module is part of Erlang kernel and cannot be removed from an application release. So any authorized node can use `cipherl`, remotely, on your node and so, cipherl messages coming with local node and signature.
 
 ***It is up to you to accept, or not crypted messages coming from local node.***
+
+Note: an application config option `local_node` set to `true` is mandatory to allow this. Be aware that default is `false` and `cipherl` will refuse to send and decrypt messages of local node in such case.
                  
