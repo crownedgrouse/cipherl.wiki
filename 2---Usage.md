@@ -56,4 +56,12 @@ Functions to be used to treat received message (1st argument : the `cipherl_msg`
 * `decrypt/1` : **For debugging purpose only, use it at your own risk and not in Production !**. Decrypt only the payload, but do not verify signature. ***This function will be available only by compiling project with macro `debug` (i.e compile option `erlc -Ddebug ...`***, and a warning raised for any use. If your code use it, you should take care of this macro either.
 
 `decrypt(#cipherl_msg{}) -> any().`
+
+### Check sender node
+
+Payload message is containing (supposed) sender node. Once signature verified, sender node is verified. 
+
+Be aware that `rpc` module is part of Erlang kernel and cannot be removed from an application release. So any authorized node can use `cipherl, remotely, on your node and so, cipherl messages coming with local node and signature.
+
+***It is up to you to accept, or not crypted messages coming from local node.***
                  
