@@ -1,7 +1,8 @@
 # Security
 
 General security is based on the fact an attacker do not have access to private key and also to passphase module (see hereafter).
-As for any security scheme, if a private key is stolen, there is no more security.
+
+**As for any security scheme, if a private key is stolen, there is no more security.**
 
 ## Shell
 
