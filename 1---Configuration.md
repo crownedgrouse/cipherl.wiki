@@ -24,7 +24,7 @@ If disabled (false), only nodes with host already recorded in `USERDIR/known_hos
 
 > :warning: if `add_host_key=false`, remind to add all valid hosts , in particular if your Erlang network use distribution to fallback nodes that could be easily forgotten.
 
-:bulb: `add_host_key=true` could be used in *learning mode* at beginning to create `USERDIR/known_hosts`, then switched off for production. Files created **should** be however verified manually after that.
+> :bulb: `add_host_key=true` could be used in *learning mode* at beginning to create `USERDIR/known_hosts`, then switched off for production. Files created **should** be however verified manually after that.
 
 ### `hidden_node`
 
@@ -42,7 +42,7 @@ If disabled (false), local node will not be allowed to send or decrypt message t
 
 > :eyes: if `local_node=false`, it is mainly a security from use of `cipherl` functions by a (even valid) remote node at local node via `rpc`. 
 
-:bulb: Application using `cipherl` can/should also manage nodes allowed to send all or part of messages, as sending node is part of `cipherl_msg`.
+> :bulb: Application using `cipherl` can/should also manage nodes allowed to send all or part of messages, as sending node is part of `cipherl_msg`.
 
 ### `mod_passphrase`
 
@@ -54,15 +54,15 @@ By default (`ssh_dir=any`), `cipherl` will first look for private key into USERD
 
 ### `ssh_sysdir_override`
 
-If enabled (true), ssh configuration option to change SYSDIR at runtime is allowed.
+If enabled (true), ssh configuration option SYSDIR is allowed to be changed at runtime.
 
-> :exclamation: it is strongly discouraged.
+> :exclamation: it is strongly discouraged as it could be a hijack attempt to let a node use another private key.
 
-If disabled (false), ssh configuration option to change SYSDIR at runtime is allowed.
+If disabled (false), ssh configuration option SYSDIR is not allowed to be changed at runtime.
 
 > :warning: If disabled (false), detection of SSH directory change will raise a security issue at level **emergency**, erase `cipherl` configuration in Beam memory and stop `cipherl` application.
 
-:bulb: reference is stored at init and check is done at ssh application (re)start.
+> :bulb: reference is stored at init and check is done at ssh application (re)start.
 
 ### `ssh_userdir_override`
 
