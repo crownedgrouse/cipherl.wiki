@@ -54,8 +54,19 @@ By default (`ssh_dir=any`), `cipherl` will first look for private key into USERD
 
 ### `ssh_sysdir_override`
 
+If enabled (true), ssh configuration option to change SYSDIR at runtime is allowed.
+
+> :exclamation: it is strongly discouraged.
+
+If disabled (false), ssh configuration option to change SYSDIR at runtime is allowed.
+
+> :warning: If disabled (false), detection of SSH directory change will raise a security issue at level **emergency**, erase `cipherl` configuration in Beam memory and stop `cipherl` application.
+
+:bulb: reference is stored at init and check is done at ssh application (re)start.
+
 ### `ssh_userdir_override`
 
+Same than `ssh_sysdir_override` but for ssh USERDIR directory.
 
 
 
