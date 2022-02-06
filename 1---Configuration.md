@@ -22,7 +22,9 @@ If enabled (true), `cipherl` will add new entries in `USERDIR/known_hosts` for n
 
 If disabled (false), only nodes with host already recorded in `USERDIR/known_hosts` will be authorized. This imply to manage `USERDIR/known_hosts` manually. 
 
-> :eyes: if `add_host_key=false`, remind to add all valid hosts , in particular if your Erlang network use distribution to fallback nodes that could be easily forgotten.
+> :warning: if `add_host_key=false`, remind to add all valid hosts , in particular if your Erlang network use distribution to fallback nodes that could be easily forgotten.
+
+:bulb: `add_host_key=true` could be used in *learning mode* at beginning to create `USERDIR/known_hosts`, then switched off for production. Files created **should** be however verified manually after that.
 
 ### `hidden_node`
 
