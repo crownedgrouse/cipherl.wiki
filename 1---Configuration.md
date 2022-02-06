@@ -36,7 +36,7 @@ If enabled (true), local node will be allowed to send and receive encrypted mess
 
 If disabled (false), local node will not be allowed to send or decrypt message to/from itself.
 
-Note: if `local_node=false`, it is mainly a security from use of `cipherl` functions by a remote node at local node via `rpc`. 
+Note: if `local_node=false`, it is mainly a security from use of `cipherl` functions by a (even valid) remote node at local node via `rpc`. 
 
 ### `mod_passphrase`
 
