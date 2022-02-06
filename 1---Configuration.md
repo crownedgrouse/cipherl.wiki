@@ -48,6 +48,8 @@ If disabled (false), local node will not be allowed to send or decrypt message t
 
 Module to be used for private key(s) passphrase storage.
 
+> :eyes: Passphrase module avoid to pass sensitive information in configuration or Erlang VM start arguments.
+
 > :bulb: See also [Security](https://github.com/crownedgrouse/cipherl/wiki/3-Security#private-key-passphrase)
 
 ### `ssh_dir`
