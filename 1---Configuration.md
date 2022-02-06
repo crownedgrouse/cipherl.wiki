@@ -30,7 +30,7 @@ If disabled (false), only nodes with host already recorded in `USERDIR/known_hos
 
 If enabled (true), `cipherl` will allow hidden node.
 
-If disabled (false), hidden nodes will not authorized, even if authentication challenge is valid. 
+If disabled (false), hidden nodes will not be authorized, even if authentication challenge is valid. 
 
 ### `local_node`
 
