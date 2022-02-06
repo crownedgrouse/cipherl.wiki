@@ -22,7 +22,7 @@ If enabled (true), `cipherl` will add new entries in `USERDIR/known_hosts` for n
 
 If disabled (false), only nodes with host already recorded in `USERDIR/known_hosts` will be authorized. This imply to manage `USERDIR/known_hosts` manually. 
 
-Note: if `add_host_key=false`, remind to add all valid hosts , in particular if your Erlang network use distribution to fallback nodes that could be easily forgotten.
+> :eyes: if `add_host_key=false`, remind to add all valid hosts , in particular if your Erlang network use distribution to fallback nodes that could be easily forgotten.
 
 ### `hidden_node`
 
@@ -38,7 +38,7 @@ If enabled (true), local node will be allowed to send and receive encrypted mess
 
 If disabled (false), local node will not be allowed to send or decrypt message to/from itself.
 
-Note: if `local_node=false`, it is mainly a security from use of `cipherl` functions by a (even valid) remote node at local node via `rpc`. 
+> :eyes: if `local_node=false`, it is mainly a security from use of `cipherl` functions by a (even valid) remote node at local node via `rpc`. 
 
 Application using `cipherl` can/should also manage nodes allowed to send all or part of messages, as sending node is part of `cipherl_msg`.
 
