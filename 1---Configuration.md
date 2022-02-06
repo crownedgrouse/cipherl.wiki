@@ -34,7 +34,8 @@ If disabled (false), hidden nodes will not authorized, even if authentication ch
 
 If enabled (true), local node will be allowed to send and receive encrypted messages to/from itself.
 
-Note: `local_node=true` can be used only if identity of (a valid) node is not important.
+>[!NOTE]
+> `local_node=true` can be used only if identity of (a valid) node is not important.
 
 If disabled (false), local node will not be allowed to send or decrypt message to/from itself.
 
