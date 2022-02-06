@@ -26,7 +26,17 @@ Note: if `add_host_key=false`, remind to add all valid hosts , in particular if 
 
 ### `hidden_node`
 
+If enabled (true), `cipherl` will allow hidden node.
+
+If disabled (false), hidden nodes will not authorized, even if authentication challenge is valid. 
+
 ### `local_node`
+
+If enabled (true), local node will be allowed to send and receive encrypted messages to/from itself.
+
+If disabled (false), local node will not be allowed to send or decrypt message to/from itself.
+
+Note: if `local_node=false`, it is mainly a security from use of `cipherl` functions by a remote node at local node via `rpc`. 
 
 ### `mod_passphrase`
 
