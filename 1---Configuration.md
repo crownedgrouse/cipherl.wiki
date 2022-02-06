@@ -4,6 +4,7 @@
 
 ## CIPHERL application
 
+Note: Security check will be done before allowing a new node, and as well after any local `ssh` application restart.
 
 | Option | Type | Default | Since | Description | 
 | ---: | :---: | :---: | :---: | --- |
