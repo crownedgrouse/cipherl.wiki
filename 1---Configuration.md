@@ -18,6 +18,12 @@ Note: Security check will be done at init, before allowing a new node, and as we
 
 ### `add_host_key`
 
+If enabled (true), `cipherl` will add new entries in `USERDIR/known_hosts` for nodes allowed to connect (i.e verified).
+
+If disabled (false), only nodes with host already recorded in `USERDIR/known_hosts` will be authorized. This imply to manage `USERDIR/known_hosts` manually. 
+
+Note: if `add_host_key=false`, remind to add all valid hosts , in particular if your Erlang network use distribution to fallback nodes that could be easily forgotten.
+
 ### `hidden_node`
 
 ### `local_node`
