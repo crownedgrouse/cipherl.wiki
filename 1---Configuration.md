@@ -46,6 +46,10 @@ If disabled (false), local node will not be allowed to send or decrypt message t
 
 ### `mod_passphrase`
 
+Module to be used for private key(s) passphrase storage.
+
+> :bulb: See also [Security](https://github.com/crownedgrouse/cipherl/wiki/3-Security#private-key-passphrase)
+
 ### `ssh_dir`
 
 Tell `cipherl` what SSH directory to be used for private key selection: SYSDIR `sys`, USERDIR `user` or both `any`. 
