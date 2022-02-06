@@ -48,6 +48,10 @@ If disabled (false), local node will not be allowed to send or decrypt message t
 
 ### `ssh_dir`
 
+Tell `cipherl` what SSH directory to be used for private key selection: SYSDIR `sys`, USERDIR `user` or both `any`. 
+
+By default (`ssh_dir=any`), `cipherl` will first look for private key into USERDIR, then SYSDIR if not found.
+
 ### `ssh_sysdir_override`
 
 ### `ssh_userdir_override`
