@@ -7,6 +7,7 @@
 
 | Option | Type | Default | Since | Description | 
 | ---: | :---: | :---: | :---: | --- |
+| local_node | Boolean | false | > 0.0.1 | Allow send and receive from local node
 | ssh_sysdir_override | Boolean | false | > 0.0.1 | SSH sysdir is allowed to be set in ssh config | 
 | ssh_userdir_override | Boolean | false | > 0.0.1 | SSH userdir is allowed to be set in ssh config | 
 
