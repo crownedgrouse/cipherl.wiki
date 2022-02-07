@@ -4,6 +4,15 @@ General security is based on the fact an attacker do not have access to private 
 
 **As for any security scheme, if a private key is stolen, there is no more security.**
 
+## RPC
+
+RPC is always available on Erlang nodes if distribution is enabled (kernel configuration `start_distribution = true`).
+
+It is therefore impossible to avoid a node A to execute a `cipherl` function via rpc on  node B, and message sent will be signed from node B signature.
+
+Sending node will be the real sending node, even if originator is not this node. 
+However `cipherl` will disconnect new nodes if authentification is not possible.
+
 ## Shell
 
 ***Always use cipherl with a restricted shell !***
