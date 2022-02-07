@@ -14,6 +14,10 @@ It is therefore impossible to avoid a node A to execute a `cipherl` function via
 
 However `cipherl` will disconnect new nodes if authentication is not possible or invalid. Node network is safe.
 
+> 👀 A rogue node cannot use rpc to answer to an authentication challenge as payload contains node that will not match supposed node.
+
+> ⚠️ steal private key
+
 ## Shell
 
 ***Always use cipherl with a restricted shell !***
