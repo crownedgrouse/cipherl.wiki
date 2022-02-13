@@ -77,6 +77,18 @@ Remove `+debug_info` to `erlc` options.
 - erlang.mk : by redefining `ERLC_OPTS`
 - rebar3 : 
 
+## Security handler(s)
 
+Security handler(s) can be added to `cipherl` in order to let your own application(s) do necessary actions in case of security issue.
+
+Handlers added **do not replace** actions done by `cipherl`.
+
+### Security event list
+
+| Event | Description | Action done by `cipherl` |
+| :---  | :---        | :---                     |
+| {`rogue_node`, Nodename} | | |
+
+### Security handler example
 
 
