@@ -55,11 +55,12 @@ Module to be used for private key(s) passphrase storage.
 
 ### `security_level`
 
-Level of security required among [`weak`|`light`|`normal`|`high`|`paranoid`]. Default to `high`.
+Level of security required among [`delegated`|`weak`|`light`|`normal`|`high`|`paranoid`]. Default to `high`.
 Each level will cause different behavior on a security threat detection. 
 
 | Security level | Error level | Disconnect rogue node | Disconnect all nodes |  Stop all app | Stop node |
 | ---:           | :---:       | :---:                 | :---:                |  :---:        | :---:     |
+| `delegated`    | notice      |   |   |   |   |
 | `weak`         | warning     |   |   |   |   |
 | `light`        | error       | X |   |   |   |
 | `normal`       | critical    | X |   | X |   |
@@ -67,6 +68,8 @@ Each level will cause different behavior on a security threat detection.
 | `paranoid`     | emergency   | X | X | X | X |
 
 > :bulb: Level `weak` should not be used in production, except if security threat event if handled by another application than `cipherl`. This option can be used if actions of other security levels are not the ones required.
+
+> :warning: Level `delegated` require addition of at least one security handler to `cipherl`'s gen_event.
 
 ### `ssh_dir`
 
