@@ -66,6 +66,8 @@ Each level will cause different behavior on a security threat detection.
 | `high`         | alert       | X | X | X |   |
 | `paranoid`     | emergency   | X | X | X | X |
 
+> :bulb: Level `weak` should not be used in production, except if security threat event if handled by another application than `cipherl`. This option can be used if actions of other security levels are not the ones required.
+
 ### `ssh_dir`
 
 Tell `cipherl` what SSH directory to be used for private key selection: SYSDIR `sys`, USERDIR `user` or both `any`. 
