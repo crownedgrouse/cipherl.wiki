@@ -55,9 +55,11 @@ Module to be used for private key(s) passphrase storage.
 
 ### `security_handler`
 
-List of security handler(s) to be added to `cipherl`'s gen_event. 
+List of security handler(s) to be added to gen_event `cipherl_event` at start. Handlers in this list are considered mandatory and **must** be present at each security check, otherwise `cipherl` will stop.
 
-> :bulb: Add your own handler(s) here if required. See [security event list]() and [example]().
+> :bulb: Handler(s) can be added later by other application(s), but will be considered optional. Removing them will not raise a security issue.
+
+> :eyes: See [security event list]() and [example]().
 
 ### `ssh_dir`
 
