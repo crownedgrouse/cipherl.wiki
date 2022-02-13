@@ -55,7 +55,7 @@ Module to be used for private key(s) passphrase storage.
 
 ### `security_handler`
 
-list of security handler(s) to be added to `cipherl`'s gen_event. 
+List of security handler(s) to be added to `cipherl`'s gen_event. 
 
 > :bulb: Add your own handler(s) here if required. See [security event list]() and [example]().
 
