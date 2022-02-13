@@ -12,6 +12,7 @@ Note: Security check will be done at init, before allowing a new node, and as we
 | [`hidden_node`](#hidden_node) | Boolean | false | 0.0.1 | Allow receive from an hidden node |
 | [`local_node`](#local_node) | Boolean | false | 0.0.1 | Allow send and receive from local node |
 | [`mod_passphrase`](#mod_passphrase) | Atom | | 0.0.1 | Module to be used for private key passphrase(s) |
+| [`security_handler`](#security_handler) | Atom list | [] | List of security handlers to be added |
 | [`security_level`](#security_level) | Atom [`delegated`\|`weak`\|`light`\| `normal`\|`high`\|`paranoid`] | `high` | 0.0.1 | Security level |
 | [`ssh_dir`](#ssh_dir) | Atom [`any`\|`sys`\|`user`] | `any` | 0.0.1 | SSH directories allowed to be used for keys |
 | [`ssh_sysdir_override`](#ssh_sysdir_override) | Boolean | false | 0.0.1 | SSH sysdir is allowed to be changed at runtime | 
@@ -52,6 +53,10 @@ Module to be used for private key(s) passphrase storage.
 > :eyes: Passphrase module avoid to pass sensitive information in configuration or Erlang VM start arguments.
 
 > :bulb: See also [Security](https://github.com/crownedgrouse/cipherl/wiki/3-Security#private-key-passphrase)
+
+### `security_handler`
+
+list of security handler(s) to be added to `cipherl`'s gen_event (see also [`security_level`](#security_level)).
 
 ### `security_level`
 
