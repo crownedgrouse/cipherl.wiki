@@ -61,7 +61,7 @@ Module to be used for private key(s) passphrase storage.
 
 List of security handler(s) to be added to gen_event `cipherl_event` at start. Handlers in this list are considered mandatory and **must** be present at each security check, otherwise `cipherl` will stop.
 
-Checksum of module will also be checked at each security check and **must** be the same than the one at start. This to protect from any attempt to silently change it at run-time. The only way to update is to restart `cipherl` with new handlers, this event is traced in logs at level `alert`.
+Checksum of module will also be checked at each security check and **must** be the same than the one at start, otherwise cipherl will stop. This to protect from any attempt to silently change it at run-time. The only way to update is to restart `cipherl` with new handlers, this event is traced in logs at level `alert`.
 
 > :bulb: Handler(s) can be added later by other application(s), but will be considered optional. Removing them will not raise a security issue.
 
