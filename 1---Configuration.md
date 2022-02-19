@@ -6,6 +6,10 @@
 
 > :eyes: Security check will be done at init, before allowing a new node, and as well after any local `ssh` application restart.
 
+### Configuration parameter list
+
+Below parameter can be set in `sys.config`.
+
 | Option | Type | Default | Since | Description | 
 | ---: | :---: | :---: | :---: | --- |
 | [`add_host_key`](#add_host_key) | Boolean | false | 0.0.1 | Allow addition of new entries in `USERDIR/known_hosts` |
