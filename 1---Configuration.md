@@ -8,7 +8,7 @@
 
 ### Configuration parameter list
 
-Below parameter can be set in `sys.config`.
+Below parameter can be set in `sys.config` for `cipherl` application key entry.
 
 | Option | Type | Default | Since | Description | 
 | ---: | :---: | :---: | :---: | --- |
