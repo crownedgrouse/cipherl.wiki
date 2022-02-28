@@ -18,6 +18,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | [`mod_passphrase`](#mod_passphrase) | Atom | | 0.0.1 | Module to be used for private key passphrase(s) |
 | [`security_handler`](#security_handler) | Atom list | [] | 0.0.1 | List of security handlers to be added |
 | [`ssh_dir`](#ssh_dir) | Atom [`any`\|`sys`\|`user`] | `any` | 0.0.1 | SSH directories allowed to be used for keys |
+| [`ssh_pubkey_alg`](#ssh_pubkey_alg) | Atom | | 0.0.1 | SSH public algorithm used |
 | [`ssh_sysdir_override`](#ssh_sysdir_override) | Boolean | false | 0.0.1 | SSH sysdir is allowed to be changed at runtime | 
 | [`ssh_userdir_override`](#ssh_userdir_override) | Boolean | false | 0.0.1 | SSH userdir is allowed to be changed at runtime | 
 
@@ -74,6 +75,8 @@ Checksum of module will also be checked at each security check and **must** be t
 Tell `cipherl` what SSH directory to be used for private key selection: SYSDIR `sys`, USERDIR `user` or both `any`. 
 
 By default (`ssh_dir=any`), `cipherl` will first look for private key into USERDIR, then SYSDIR if not found.
+
+### `ssh_pubkey_alg`
 
 ### `ssh_sysdir_override`
 
