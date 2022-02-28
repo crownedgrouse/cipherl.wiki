@@ -53,6 +53,12 @@ Module name must be provided in config to `cipherl` application, but if one of u
 
 ### `cipherl_passphrase`behavior
 
+```erlang
+-module(cipherl_passphrase).
+
+-callback passwd(A :: atom()) -> B :: list().
+```
+
 ### Provide passphrase module to `cipherl`
 
 ### Hide or remove debug infos
