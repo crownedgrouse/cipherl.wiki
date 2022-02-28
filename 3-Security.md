@@ -80,6 +80,16 @@ passwd(_) -> "".
 
 ### Provide passphrase module to `cipherl`
 
+Module passphrase is to be given to `cipherl` using `mod_passphrase` configuration option.
+
+:warning: `cipherl` will fail to start if : 
+
+- Module is not found
+- Module is not a `cipherl_passphrase` behavior
+- Abstract code is available uncrypted
+
+> :eyes: Once password for current node is known and securely stored in a sensitive process, module will be unloaded and configuration option `mod_passphrase` removed, at init, before allowing any node to connect.  
+
 ### Hide or remove debug infos
 
 Goal is to avoid an attacker to easily reconstruct code source of the module.
