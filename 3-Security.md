@@ -59,6 +59,24 @@ Module name must be provided in config to `cipherl` application, but if one of u
 
 -callback passwd(A :: atom()) -> B :: list().
 ```
+Example : 
+```erlang
+-module(mysecret).
+-behavior(cipherl_passphrase).
+-export([passwd/1]).
+
+passwd(node1@myhost) -> "qsdq5454qsd4qdqd54q4dxZZZFFFD5555";
+passwd(_) -> "".
+
+`̀``
+
+> :bulb: Returning an empty password will tell `cipherl` there is no password for such private key for node.
+
+> :eyes: It is possible to create same module including passwords for every nodes, or on contrary create a module including only required password for current node.
+
+> :warning: As this module is sensitive, be careful to secure it and manage access to it.
+
+> :-1: Using same passphrase for different private key is not a good idea in terms of security.
 
 ### Provide passphrase module to `cipherl`
 
