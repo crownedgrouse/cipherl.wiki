@@ -52,7 +52,7 @@ Passphrase(s) must be stored in a compiled module with :
 Module name must be provided in config to `cipherl` application, but if one of upper constraint is missing, `cipherl` application will fail to start.
 
 ### `cipherl_passphrase` behavior
-`cipherl_passphrase` is a very simple behavior requiring your module to export a `passwd/1` function receiving an atom node name as uniq argument and returning a tuple as documented in [pubkey_passphrase_client_options()](https://www.erlang.org/doc/man/ssh_file.html#type-pubkey_passphrase_client_options).
+`cipherl_passphrase` is a very simple behavior requiring your module to export a `passwd/1` function receiving an atom node name as uniq argument and returning a tuple as documented in [pubkey_passphrase_client_options()](https://www.erlang.org/doc/man/ssh_file.html#type-pubkey_passphrase_client_options), or empty list for no passphrase.
 
 ```erlang
 -module(cipherl_passphrase).
