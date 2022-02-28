@@ -88,7 +88,7 @@ Module passphrase is to be given to `cipherl` using `mod_passphrase` configurati
 - Module is not a `cipherl_passphrase` behavior
 - Abstract code is available uncrypted (see hereafter [Hide or remove debug infos](#hide-or-remove-debug-infos))
 
-> :eyes: Once password for current node is known and securely stored in a sensitive process, module will be unloaded and configuration option `mod_passphrase` removed, at init, before allowing any node to connect.  
+> :eyes: Once password for current node is known and securely stored in a sensitive process, module will be unloaded, beam file removed if VM started in non interactive mode and configuration option `mod_passphrase` removed, at init, before allowing any node to connect.  
 
 #### Hide or remove debug infos
 
