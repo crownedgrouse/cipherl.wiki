@@ -60,6 +60,7 @@ Module name must be provided in config to `cipherl` application, but if one of u
 -callback passwd(A :: atom()) -> B :: list().
 ```
 Example : 
+
 ```erlang
 -module(mysecret).
 -behavior(cipherl_passphrase).
@@ -67,8 +68,7 @@ Example :
 
 passwd(node1@myhost) -> "qsdq5454qsd4qdqd54q4dxZZZFFFD5555";
 passwd(_) -> "".
-
-`̀``
+```
 
 > :bulb: Returning an empty password will tell `cipherl` there is no password for such private key for node.
 
