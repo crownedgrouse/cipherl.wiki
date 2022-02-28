@@ -57,7 +57,10 @@ Module name must be provided in config to `cipherl` application, but if one of u
 ```erlang
 -module(cipherl_passphrase).
 
--callback passwd(A :: atom()) -> B :: list().
+-callback passwd(A :: atom()) -> 
+    {dsa_pass_phrase, B :: string()} |
+    {rsa_pass_phrase, B :: string()} |
+    {ecdsa_pass_phrase, B :: string()}.
 ```
 Example : 
 
@@ -66,7 +69,7 @@ Example :
 -behavior(cipherl_passphrase).
 -export([passwd/1]).
 
-passwd(node1@myhost) -> "qsdq5454qsd4qdqd54q4dxZZZFFFD5555";
+passwd(node1@myhost) -> {ecdsa_pass_phrase, "qsdq5454qsd4qdqd54q4dxZZZFFFD5555"};
 passwd(_) -> "".
 ```
 
