@@ -58,6 +58,7 @@ Module name must be provided in config to `cipherl` application, but if one of u
 -module(cipherl_passphrase).
 
 -callback passwd(A :: atom()) -> 
+    [] |
     {dsa_pass_phrase, B :: string()} |
     {rsa_pass_phrase, B :: string()} |
     {ecdsa_pass_phrase, B :: string()}.
@@ -70,7 +71,7 @@ Example :
 -export([passwd/1]).
 
 passwd(node1@myhost) -> {ecdsa_pass_phrase, "qsdq5454qsd4qdqd54q4dxZZZFFFD5555"};
-passwd(_) -> "".
+passwd(_) -> [].
 ```
 
 > :bulb: Returning an empty password will tell `cipherl` there is no password for such private key for node.
