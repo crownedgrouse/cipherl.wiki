@@ -57,6 +57,8 @@ Module to be used for private key(s) passphrase storage.
 
 > :bulb: See also [Security](https://github.com/crownedgrouse/cipherl/wiki/3-Security#private-key-passphrase)
 
+> :brain: Remind to add your module as part of your release.
+
 ### `security_handler`
 
 List of security handler(s) to be added to gen_event `cipherl_event` at start. Handlers in this list are considered mandatory and **must** be present at each security check, otherwise `cipherl` will stop.
