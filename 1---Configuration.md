@@ -19,10 +19,10 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | [`security_handler`](#security_handler) | Atom list | [] | 0.0.1 | List of security handlers to be added |
 | [`system_dir`](#system_dir) | String | | | 0.0.1 | System directory where SSH private host key are stored |
 | [`ssh_dir`](#ssh_dir) | Atom [`any`\|`sys`\|`user`] | `any` | 0.0.1 | SSH directories allowed to be used for keys |
-| [`ssh_pubkey_alg`](#ssh_pubkey_alg) | Atom | | 0.0.1 | SSH public algorithm used |
+| [`ssh_pubkey_alg`](#ssh_pubkey_alg) | Atom | /etc/ssh | 0.0.1 | SSH public algorithm used |
 | [`ssh_sysdir_override`](#ssh_sysdir_override) | Boolean | false | 0.0.1 | SSH sysdir is allowed to be changed at runtime | 
 | [`ssh_userdir_override`](#ssh_userdir_override) | Boolean | false | 0.0.1 | SSH userdir is allowed to be changed at runtime | 
-| [`user_dir`](#user_dir) | String | | | 0.0.1 | User directory where SSH private key are stored |
+| [`user_dir`](#user_dir) | String | /home/*LOCALUSER*/.ssh | | 0.0.1 | User directory where SSH private key are stored |
 
 ### `add_host_key`
 
