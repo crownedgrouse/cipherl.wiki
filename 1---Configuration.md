@@ -18,7 +18,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | [`mod_passphrase`](#mod_passphrase) | Atom | | 0.0.1 | Module to be used for private key passphrase(s) |
 | [`security_handler`](#security_handler) | Atom list | [] | 0.0.1 | List of security handlers to be added |
 | [`system_dir`](#system_dir) | String | /etc/ssh | 0.0.1 | System directory where SSH private host key is stored |
-| [`ssh_dir`](#ssh_dir) | Atom [`sys`\|`user`] | `user` | 0.0.1 | SSH directory allowed to be used for keys |
+| [`ssh_dir`](#ssh_dir) | Atom [`system`\|`user`] | `user` | 0.0.1 | SSH directory allowed to be used for keys |
 | [`ssh_pubkey_alg`](#ssh_pubkey_alg) | Atom | | 0.0.1 | SSH public algorithm used |
 | [`ssh_dir_override`](#ssh_dir_override) | Boolean | false | 0.0.1 | SSH sysdir or userdir is allowed to be changed at runtime | 
 | [`user_dir`](#user_dir) | String | /home/*LOCALUSER*/.ssh | 0.0.1 | User directory where SSH private key is stored |
@@ -77,7 +77,7 @@ Directory holding the server's files. [See Erlang documentation](https://www.erl
 
 ### `ssh_dir`
 
-Tell `cipherl` what SSH directory to be used for private key selection: SYSDIR `sys`, USERDIR `user` (default).
+Tell `cipherl` what SSH directory to be used for private key selection: SYSDIR `system`, USERDIR `user` (default).
 
 ### `ssh_pubkey_alg`
 
