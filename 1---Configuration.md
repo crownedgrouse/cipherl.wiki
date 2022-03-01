@@ -20,8 +20,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | [`system_dir`](#system_dir) | String | /etc/ssh | 0.0.1 | System directory where SSH private host key is stored |
 | [`ssh_dir`](#ssh_dir) | Atom [`sys`\|`user`] | `user` | 0.0.1 | SSH directory allowed to be used for keys |
 | [`ssh_pubkey_alg`](#ssh_pubkey_alg) | Atom | | 0.0.1 | SSH public algorithm used |
-| [`ssh_sysdir_override`](#ssh_sysdir_override) | Boolean | false | 0.0.1 | SSH sysdir is allowed to be changed at runtime | 
-| [`ssh_userdir_override`](#ssh_userdir_override) | Boolean | false | 0.0.1 | SSH userdir is allowed to be changed at runtime | 
+| [`ssh_dir_override`](#ssh_dir_override) | Boolean | false | 0.0.1 | SSH sysdir or userdir is allowed to be changed at runtime | 
 | [`user_dir`](#user_dir) | String | /home/*LOCALUSER*/.ssh | 0.0.1 | User directory where SSH private key is stored |
 
 ### `add_host_key`
@@ -82,21 +81,17 @@ Tell `cipherl` what SSH directory to be used for private key selection: SYSDIR `
 
 ### `ssh_pubkey_alg`
 
-### `ssh_sysdir_override`
+### `ssh_dir_override`
 
-If enabled (true), ssh configuration option SYSDIR is allowed to be changed at runtime.
+If enabled (true), ssh configuration option SYSDIR and USERDIR are allowed to be changed at runtime.
 
 > :exclamation: it is strongly discouraged as it could be a hijack attempt to let a node use another private key.
 
-If disabled (false), ssh configuration option SYSDIR is not allowed to be changed at runtime.
+If disabled (false), ssh configuration option SYSDIR and USERDIR are not allowed to be changed at runtime.
 
-> :warning: If disabled (false), detection of SSH directory change will raise a security issue at level **emergency**, erase `cipherl` configuration in Beam memory and stop `cipherl` application.
+> :warning: If disabled (false), detection of SSH directory change will raise a security issue `ssh_dir_change`. It is up to you to do required action(s) in your own handler.
 
 > :bulb: reference is stored at init and check is done at ssh application (re)start.
-
-### `ssh_userdir_override`
-
-Same than `ssh_sysdir_override` but for ssh USERDIR directory.
 
 ### `user_dir`
 
