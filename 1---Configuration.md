@@ -18,7 +18,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | [`mod_passphrase`](#mod_passphrase) | Atom | | 0.0.1 | Module to be used for private key passphrase(s) |
 | [`security_handler`](#security_handler) | Atom list | [] | 0.0.1 | List of security handlers to be added |
 | [`system_dir`](#system_dir) | String | /etc/ssh | 0.0.1 | System directory where SSH private host key is stored |
-| [`ssh_dir`](#ssh_dir) | Atom [`sys`\|`user`] | `user` | 0.0.1 | SSH directories allowed to be used for keys |
+| [`ssh_dir`](#ssh_dir) | Atom [`sys`\|`user`] | `user` | 0.0.1 | SSH directory allowed to be used for keys |
 | [`ssh_pubkey_alg`](#ssh_pubkey_alg) | Atom | | 0.0.1 | SSH public algorithm used |
 | [`ssh_sysdir_override`](#ssh_sysdir_override) | Boolean | false | 0.0.1 | SSH sysdir is allowed to be changed at runtime | 
 | [`ssh_userdir_override`](#ssh_userdir_override) | Boolean | false | 0.0.1 | SSH userdir is allowed to be changed at runtime | 
