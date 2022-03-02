@@ -137,7 +137,7 @@ onload() ->
 case whereis(cipherl_srv) of
    X when is_pid(X) -> error ;
    undefined        -> ok
-end
+end.
 ```
 > :bulb: Another supplementary way of hardening would to allow load of module only a few time after VM start. But this would imply to reboot VM in case of (always possible) cipherl application crash (keystore process could not load passphrase module in such case, at restart by supervisor). Permanent fatal errors would then reboot VM anyway.
 
