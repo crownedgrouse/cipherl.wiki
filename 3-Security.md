@@ -37,7 +37,7 @@ Note that `vm.args` in sample of project contains this start option.
 
 **Removing restricted shell is a serious breach in security. You are aware. Do not blame `cipherl` if you do this...**
 
-Important : starting a node with `-noshell` **DOES NOT DISABLE START OF A SHELL FROM A REMOTE NODE** knowing the cookie. It does not help for security.
+> :warning: Starting a node with `-noshell` **DOES NOT DISABLE START OF A SHELL FROM A REMOTE NODE** knowing the cookie. It does not help for security.
 
 ## Private key passphrase
 
