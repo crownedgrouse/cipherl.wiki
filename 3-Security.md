@@ -77,7 +77,7 @@ passwd(_) -> [].
 
 > :bulb: Returning an empty password will tell `cipherl` there is no password for such private key for node.
 
-> :eyes: It is possible to create a single module including passwords for all nodes (easier but unsafer), or on contrary create different modules, each including only required password for current node (safer but more complex to manage).
+> :eyes: It is possible to create a single module including passwords for all nodes (easier but less safe), or on contrary create different modules, each including only required password for current node (safer but more complex to manage).
 
 > :warning: As this module is sensitive, be careful to secure it and manage access to it.
 
