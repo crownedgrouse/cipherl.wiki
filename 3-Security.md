@@ -118,6 +118,29 @@ Remove `+debug_info` to `erlc` options.
 - erlang.mk : by redefining `ERLC_OPTS`
 - rebar3 : 
 
+### Hardening passphrase module
+
+Passphrase module is aimed to be used only at keystore init, then unloaded, before `cipherl_srv` start.
+
+It is **strongly** recommended to take benefit of this to harden this module. Goal is to avoid later loading of it by a `rpc` command from a pending (rogue) node in order to steal passphrase.
+
+A good approach is to check if `cipherl_srv` is living at load time (see below example).
+
+Stopping `cipherl_srv` will be logged at level alert, a security event `cipherl_stopped` raised to handlers and, especially, stop of this process is only allowed by a valid cipherl message.
+
+```erlang
+-on_load(onload/0).
+
+% Your passphrase module here ...
+
+onload() ->
+case whereis(cipherl_srv) of
+   X when is_pid(X) -> error ;
+   undefined        -> ok
+end
+```
+> :bulb: Another supplementary way of hardening would to allow load of module only a few time after VM start. But this would imply to reboot VM in case of (always possible) cipherl application crash (keystore process could not load passphrase module in such case, at restart by supervisor). Permanent fatal errors would then reboot VM anyway.
+
 ## Security handler(s)
 
 Security handler(s) can be added to `cipherl` in order to let your own application(s) do necessary actions in case of security issue.
