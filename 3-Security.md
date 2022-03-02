@@ -105,6 +105,8 @@ end.
 ```
 > :bulb: Another supplementary way of hardening would to allow load of module only a few time after VM start. But this would imply to reboot VM in case of (always possible) cipherl application crash (keystore process could not load passphrase module in such case, at restart by supervisor). Permanent fatal errors would then reboot VM anyway.
 
+> :brain: Any other way can be imagined, let be creative ! Undocumented way is probably the best security.
+
 ### Provide passphrase module to `cipherl`
 
 Module passphrase is to be given to `cipherl` using `mod_passphrase` configuration option.
