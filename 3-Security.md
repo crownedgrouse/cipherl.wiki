@@ -76,13 +76,11 @@ passwd(_) -> [].
 
 > :bulb: Returning an empty password will tell `cipherl` there is no password for such private key for node.
 
-> :eyes: It is possible to create same module including passwords for every nodes, or on contrary create a module including only required password for current node.
+> :eyes: It is possible to create a single module including passwords for all nodes (easier but unsafer), or on contrary create different modules, each including only required password for current node (safer but more complex to manage).
 
 > :warning: As this module is sensitive, be careful to secure it and manage access to it.
 
 > :-1: Using same passphrase for different private key is not a good idea in terms of security.
-
-> :brain: If ssh key type is not provided via configuration, `pubkey_passphrase_client_options()` will be used to choose key on disk if possible.
 
 ### Provide passphrase module to `cipherl`
 
@@ -94,7 +92,9 @@ Module passphrase is to be given to `cipherl` using `mod_passphrase` configurati
 - Module is not a `cipherl_passphrase` behavior
 - Abstract code is available uncrypted (see hereafter [Hide or remove debug infos](#hide-or-remove-debug-infos))
 
-> :eyes: Once password for current node is known and securely stored in a sensitive process, module will be unloaded, beam file removed if VM started in non interactive mode and configuration option `mod_passphrase` removed, at init, before allowing any node to connect.  
+> :eyes: Once password for current node is known and securely stored in a sensitive process, module will be unloaded and configuration option `mod_passphrase` removed from runtime configuration, at init, before allowing any node to connect. Module name will be however stored in a sensitive process and verification will be done that is still unloaded at time of security checks. 
+
+> :rotating_light:  An emergency log and a security event `passphrase_unsafe` will be raise to security handlers if module is loaded after init.
 
 #### Hide or remove debug infos
 
