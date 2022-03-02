@@ -54,9 +54,12 @@ If disabled (false), local node will not be allowed to send or decrypt message t
 
 Module to be used for private key(s) passphrase storage.
 
-> :warning: Source file **must** not be available in release, obviously. Consider use of `{include_src, false}.` in  your `relx.config`.
 > :eyes: Passphrase module avoid to pass sensitive information in configuration or Erlang VM start arguments.
-> :bulb: See also [Security](https://github.com/crownedgrouse/cipherl/wiki/3-Security#private-key-passphrase)
+
+> :warning: Source file **must** not be available in release, obviously. Consider use of `{include_src, false}.` in  your `relx.config`.
+
+> :bulb: See also [Security](https://github.com/crownedgrouse/cipherl/wiki/3-Security#private-key-passphrase).
+
 > :brain: Remind to add your module as part of your release.
 
 ### `security_handler`
