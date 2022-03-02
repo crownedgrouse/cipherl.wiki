@@ -129,7 +129,7 @@ Handlers added **do not replace** actions done by `cipherl`.
 | Event | Description | Action done by `cipherl` |
 | :---  | :---        | :---                     |
 | {`rogue_node`, Nodename} | | Disconnect node and affect a random cookie to it |
-| {`ssh_dir_change`, {PathType, OldPath, NewPath}} | PathType = user | system |  |
+| {`ssh_dir_change`, {PathType, OldPath, NewPath}} | PathType = user \| system |  |
 
 ### Security handler example
 
