@@ -13,7 +13,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | Option | Type | Default | Since | Description | 
 | ---: | :---: | :---: | :---: | --- |
 | [`add_host_key`](#add_host_key) | Boolean | false | 0.0.1 | Allow addition of new entries in `USERDIR/known_hosts` |
-| [`hidden_node`](#hidden_node) | Boolean | false | 0.0.1 | Allow receive from an hidden node |
+| [`hidden_node`](#hidden_node) | Boolean | false | 0.0.1 | Allow hidden node to connect |
 | [`local_node`](#local_node) | Boolean | false | 0.0.1 | Allow send and receive from local node |
 | [`mod_passphrase`](#mod_passphrase) | Atom | | 0.0.1 | Module to be used for private key passphrase(s) |
 | [`security_handler`](#security_handler) | Atom list | [] | 0.0.1 | List of security handlers to be added |
