@@ -152,9 +152,11 @@ Handlers added **do not replace** actions done by `cipherl`.
 
 ### Security event list
 
-| Event | Description | Action done by `cipherl` |
-| :---  | :---        | :---                     |
-| {`rogue_node`, Nodename} | | Disconnect node and affect a random cookie to it |
+| Event | Description | Action done by `cipherl` | Comment |
+| :---  | :---        | :---                     | :--- |
+| {`rogue_node`, Nodename} | Node considered rogue | Disconnect node and affect a random cookie to it | |
+| {`unauthorized_host`, Nodename} | Host not authorized | | Come **after** a `rogue_node`event, as a reason |
+| {`unauthorized_hidden`, Nodename} | | | Come **after** a `rogue_node`event, as a reason |
 
 ### Security handler example
 
