@@ -118,7 +118,7 @@ Module passphrase is to be given to `cipherl` using `mod_passphrase` configurati
 - Module is not a `cipherl_passphrase` behavior
 - Abstract code is available uncrypted (see hereafter [Hide or remove debug infos](#hide-or-remove-debug-infos))
 
-> :eyes: Once password for current node is known and securely stored in a sensitive process, module will be unloaded and configuration option `mod_passphrase` removed from runtime configuration, at init, before allowing any node to connect. Module name will be however stored in a sensitive process and verification will be done that is still unloaded at time of security checks. 
+> :eyes: Once password for current node is known and securely stored in a sensitive process, module will be unloaded before allowing any node to connect. Verification will be done that is still unloaded at time of security checks. 
 
 > :rotating_light:  An emergency log and a security event `passphrase_unsafe` will be raise to security handlers if module is loaded after init.
 
