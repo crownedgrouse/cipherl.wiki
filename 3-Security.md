@@ -167,7 +167,7 @@ Handlers added **do not replace** actions done by `cipherl`.
 | {`rogue_node`, Nodename} | Node considered rogue | Disconnect node and affect a random cookie to it | |
 | {`unauthorized_host`, Nodename} | Host not authorized | | Come **after** a `rogue_node`event, as a reason |
 | {`unauthorized_hidden`, Nodename} | Hidden node not authorized | | Come **after** a `rogue_node`event, as a reason |
-| passphrase_unsafe | Passphrase module is abnormally loaded after init | Alert log + module unload | | 
+| passphrase_unsafe | Passphrase module is abnormally loaded after init | Alert log + module unload + Notice log of possible process(es) using module | | 
 
 ### Security handler example
 
