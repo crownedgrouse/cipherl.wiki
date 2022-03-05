@@ -171,6 +171,7 @@ Handlers added **do not replace** actions done by `cipherl`.
 | {`config_change`, *Diff* } | `cipherl` configuration was changed since init | Warning alert | *Diff* is list of `{key, value}` changed |
 
 ### Security handler example
+Below is an example of a private security handler for all or part of `cipherl` events.
 
 `̀``erlang
 -module(my_sec_handler).
