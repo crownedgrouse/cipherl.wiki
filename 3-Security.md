@@ -178,7 +178,6 @@ Below is an example of a private security handler for all or part of `cipherl` e
 -behaviour(gen_event).
 
 -export([init/1, handle_event/2, terminate/2]).
-
 init(_Args) ->
     {ok, []}.
 
