@@ -168,6 +168,7 @@ Handlers added **do not replace** actions done by `cipherl`.
 | {`unauthorized_host`, *Nodename*} | Host not authorized | | Come **after** a `rogue_node`event, as a reason |
 | {`unauthorized_hidden`, *Nodename*} | Hidden node not authorized | | Come **after** a `rogue_node`event, as a reason |
 | {`passphrase_unsafe`, *Procs*} | Passphrase module is abnormally loaded after init | Alert log + Notice log of possible process(es) using module + module unload | *Procs* is list of processes using module, if any, otherwise [] | 
+| {`config_change`, *Diff*} | `cipherl` configuration was changed since init | Warning alert | *Diff* is list of `{key, value}` changed |
 
 ### Security handler example
 
