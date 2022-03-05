@@ -173,16 +173,17 @@ Handlers added **do not replace** actions done by `cipherl`.
 ### Security handler example
 Below is an example of a private security handler for all or part of `cipherl` events.
 
-`̀``erlang
+```erlang
 -module(my_sec_handler).
 -behaviour(gen_event).
 
 -export([init/1, handle_event/2, terminate/2]).
+
 init(_Args) ->
     {ok, []}.
 
 handle_event({rogue_node, N}, State) ->
-    % Here your private additional actions on such event
+    % Here your private additional actions on such event`
     % ...
     {ok, State};
 handle_event(_, State) ->
@@ -192,4 +193,7 @@ handle_event(_, State) ->
 terminate(_Args, _State) ->
     ok.
 ```
+
+
+
 
