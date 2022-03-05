@@ -104,7 +104,15 @@ case whereis(cipherl_srv) of
    undefined        -> ok
 end.
 ```
-> :bulb: Another supplementary way of hardening would to allow load of module only a few time after VM start. But this would imply to reboot VM in case of (always possible) cipherl application crash (keystore process could not load passphrase module in such case, at restart by supervisor). Permanent fatal errors would then reboot VM anyway.
+> :bulb: Another supplementary way of hardening would to allow load of module only a few time after VM start (see below). But this would imply to reboot VM in case of (always possible) cipherl application crash (keystore process could not load passphrase module in such case, at restart by supervisor). Permanent fatal errors would then reboot VM anyway.
+```erlang
+onload() -> 
+   {X,_}= erlang:statistics(wall_clock),
+   case ((X / 1000) < 30) of % Limit load of module within 30 seconds after VM start
+       false -> error;
+       true -> ok
+   end.
+`̀``
 
 > :brain: Any other way can be imagined, let be creative ! Undocumented way is probably the best security.
 
