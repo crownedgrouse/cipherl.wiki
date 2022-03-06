@@ -20,11 +20,6 @@ Possible reasons and associated atoms for message sending :
 * `pending_node` : Node is not already confirmed to be secure, as a challenge is running and not answered at this time.
 * `failing_cipher` : `cipherl` could not cipher the message (either crypt or sign).
 
-Possible reasons and associated atoms for message received : 
-
-* `failing_decipher` : `cipherl` could not decipher the message (either decrypt or signature verification failed).
-
-
 ## Receive messages
 
 A `cipherl` message is a record named `cipherl_msg`. It is a message like any message, but containing the (supposed) sender node, a payload and a signature.
@@ -42,6 +37,10 @@ receive
 end.
 ```
 Note : `cipherl` is returning `{cipherl_error, ...}` as `{error, ...}` could be a valid message from sender ... This to avoid any confusion (See also `decipher/2` for exception instead error tuple).
+
+Possible reasons and associated atoms for message received : 
+
+* `failing_decipher` : `cipherl` could not decipher the message (either decrypt or signature verification failed).
 
 Functions to be used to treat received message (1st argument : the `cipherl_msg`) : 
 
