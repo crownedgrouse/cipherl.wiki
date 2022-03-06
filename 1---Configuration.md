@@ -16,6 +16,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | [`hidden_node`](#hidden_node) | Boolean | false | 0.0.1 | Allow hidden node to connect |
 | [`local_node`](#local_node) | Boolean | false | 0.0.1 | Allow send and receive from local node |
 | [`mod_passphrase`](#mod_passphrase) | Atom | | 0.0.1 | Module to be used for private key passphrase(s) |
+| [`rpc_enabled`](#rpc_enabled) | Boolean | false | 0.0.1 | Allow `cipherl` to be called via `rpc`/`erpc` |
 | [`security_handler`](#security_handler) | Atom list | [] | 0.0.1 | List of security handlers to be added |
 | [`system_dir`](#system_dir) | String | /etc/ssh | 0.0.1 | System directory where SSH private host key is stored |
 | [`ssh_dir`](#ssh_dir) | Atom [`system`\|`user`] | `user` | 0.0.1 | SSH directory allowed to be used for keys |
@@ -61,6 +62,16 @@ Module to be used for private key(s) passphrase storage.
 > :bulb: See also [Security](https://github.com/crownedgrouse/cipherl/wiki/3-Security#private-key-passphrase).
 
 > :brain: Remind to add your module as part of your release.
+
+### `rpc_enabled`
+
+If enabled (true), `cipherl` is allowed to be call via `rpc`/`erpc`, otherwise not.  Default to false.
+
+Warning log and event `{rpc_disabled, Pid}` will be raised if `erlang:process_info(Pid, initial_call)` return is not a tuple, or is `{rpc, _ , _}` or `{erpc, _, _}`.
+
+> :warning: Allowing rpc/erpc permit a remote node to send a valid message as local node, to local node or to any other node. 
+
+> :brain: A pending node can call a rpc command during the challenge time. **It is strongly discouraged to active this option**.
 
 ### `security_handler`
 
