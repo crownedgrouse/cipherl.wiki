@@ -10,9 +10,9 @@ General security is based on the fact an attacker do not have access to private 
 
 RPC is always available on Erlang nodes if distribution is enabled (kernel configuration `start_distribution = true`).
 
-It is therefore impossible to avoid a node A to execute a `cipherl` function via rpc on  node B, and message sent will be signed from node B signature. In such case, sending node will be the real sending node, even if originator is not this node. 
+It is therefore impossible to avoid a node A to execute a `cipherl` function via rpc / erpc on node B, and message sent will be signed from node B with its valid signature. In such case, sending node will be the real sending node, even if originator is not this node.
 
-However `cipherl` will disconnect new nodes if authentication is not possible or invalid. Node network is safe.
+However, `cipherl` will refuse, by default, any call to **its functions** (not other !) if initial caller is `rpc` or `erpc` unless configuration option `rpc_enabled=true` is set, but it is **strongly discouraged !** .
 
 > 👀 A rogue node cannot use rpc to answer to an authentication challenge as payload contains node that will not match supposed node.
 
