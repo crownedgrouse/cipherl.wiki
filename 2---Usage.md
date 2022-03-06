@@ -13,12 +13,16 @@
 
 Return is the same than Erlang's ones, except if an error occurs. In such case `{cipherl_error, ReasonAtom}` is returned.
 
-Possible reasons and associated atoms : 
+Possible reasons and associated atoms for message sending : 
 
 * `unknown_node` : Node where recipient process should be is not known by `cipherl`.
 * `disabled_node` : Node where message must be sent is disabled for security reason.
 * `pending_node` : Node is not already confirmed to be secure, as a challenge is running and not answered at this time.
 * `failing_cipher` : `cipherl` could not cipher the message (either crypt or sign).
+
+Possible reasons and associated atoms for message received : 
+
+* `failing_decipher` : `cipherl` could not decipher the message (either decrypt or signature verification failed).
 
 
 ## Receive messages
