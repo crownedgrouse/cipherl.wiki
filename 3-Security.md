@@ -169,6 +169,7 @@ Handlers added **do not replace** actions done by `cipherl`.
 | {`unauthorized_hidden`, *Nodename* } | Hidden node not authorized | | Come **after** a `rogue_node`event, as a reason |
 | {`passphrase_unsafe`, *Procs* } | Passphrase module is abnormally loaded after init | Alert log + Notice log of possible process(es) using module + module unload | *Procs* is list of processes using module, if any, otherwise [] | 
 | {`config_change`, *Diff* } | `cipherl` configuration was changed since init | Warning alert | *Diff* is list of `{key, value}` changed |
+| {`rpc_disabled`, *Pid* } | rpc/erpc is disabled but was tried to be used to apply a `cipherl` function | Warning alert | *Pid* is offending local Pid that launched rpc |
 
 ### Security handler example
 Below is an example of a private security handler for all or part of `cipherl` events.
