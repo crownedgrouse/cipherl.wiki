@@ -12,7 +12,9 @@ RPC is always available on Erlang nodes if distribution is enabled (kernel confi
 
 It is therefore impossible to avoid a node A to execute a `cipherl` function via rpc / erpc on node B, and message sent will be signed from node B with its valid signature. In such case, sending node will be the real sending node, even if originator is not this node.
 
-However, `cipherl` will refuse, by default, any call to **its functions** (not other !) if initial caller is `rpc` or `erpc` unless configuration option `rpc_enabled=true` is set, but it is **strongly discouraged !** .
+However, `cipherl` will refuse, by default, any call to **its functions** (not other !) if initial caller is `rpc` or `erpc` unless configuration option `rpc_enabled=true` is set, but it is **strongly discouraged !**.
+
+Even with `rpc_enabled=true`, `cipherl` will refuse a call to its functions if node linked to the rpc call is a pending node (a challenge is running).
 
 > 👀 A rogue node cannot use rpc to answer to an authentication challenge as payload contains node that will not match supposed node.
 
