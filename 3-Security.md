@@ -16,7 +16,7 @@ However, `cipherl` will refuse, by default, any call to **its functions** (not o
 
 Even with `rpc_enabled=true`, `cipherl` will refuse a call to its functions if node linked to the rpc call is a pending node (a challenge is running).
 
-> 👀 A rogue node cannot use rpc to answer to an authentication challenge as payload contains node that will not match supposed node.
+> 👀 A rogue node cannot use rpc to answer to an authentication challenge as payload signature will not match supposed node.
 
 ## Shell
 
