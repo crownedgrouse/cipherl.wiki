@@ -65,7 +65,7 @@ Module to be used for private key(s) passphrase storage.
 
 ### `rpc_enabled`
 
-If enabled (true), `cipherl` is allowed to be call via `rpc`/`erpc`, otherwise not.  Default to false.
+If enabled (true), `cipherl` is allowed to be called via `rpc`/`erpc`, otherwise not.  Default to false.
 
 Warning log and event `{rpc_disabled, Pid}` will be raised if `erlang:process_info(Pid, initial_call)` return is not a tuple, or is `{rpc, _ , _}` or `{erpc, _, _}`.
 
