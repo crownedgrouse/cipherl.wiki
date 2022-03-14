@@ -81,7 +81,7 @@ Checksum of module will also be checked at each security check and **must** be t
 
 > :bulb: Handler(s) can be added later by other application(s), but will be considered optional. Removing them will not raise a security issue.
 
-> :eyes: See [security event list](https://github.com/crownedgrouse/cipherl/wiki/3-Security#security-event-list) and [example]().
+> :eyes: See [security event list](https://github.com/crownedgrouse/cipherl/wiki/3-Security#security-event-list) and [example](https://github.com/crownedgrouse/cipherl/wiki/3-Security#security-handler-example).
 
 ### `system_dir`
 
