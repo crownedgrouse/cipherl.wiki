@@ -71,7 +71,7 @@ Warning log and event `{rpc_disabled, Pid}` will be raised if `erlang:process_in
 
 > :warning: Allowing rpc/erpc permit a remote node to send a valid message as local node, to local node or to any other node. 
 
-> :brain: A pending node can call a rpc command during the challenge time. **It is strongly discouraged to active this option**.
+> :brain: A pending node can call a rpc command during the challenge time. **It is strongly discouraged to active this option**, or with at least `add_host_key=false` (hosts are already known).
 
 ### `security_handler`
 
