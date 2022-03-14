@@ -67,7 +67,7 @@ Module to be used for private key(s) passphrase storage.
 
 If enabled (true), `cipherl` is allowed to be called via `rpc`/`erpc`, otherwise not.  Default to false.
 
-Warning log and event `{rpc_disabled, Pid}` will be raised if `erlang:process_info(Pid, initial_call)` return is not a tuple, or is `{rpc, _ , _}` or `{erpc, _, _}`.
+Warning log and event `{rpc_disabled, {Pid, ONode, DNode}}` will be raised if `erlang:process_info(Pid, initial_call)` return is not a tuple, or is `{rpc, _ , _}` or `{erpc, _, _}`.
 
 > :warning: Allowing rpc/erpc permit a remote node to send a valid message as local node, to local node or to any other node. 
 
@@ -81,7 +81,7 @@ Checksum of module will also be checked at each security check and **must** be t
 
 > :bulb: Handler(s) can be added later by other application(s), but will be considered optional. Removing them will not raise a security issue.
 
-> :eyes: See [security event list]() and [example]().
+> :eyes: See [security event list](https://github.com/crownedgrouse/cipherl/wiki/3-Security#security-event-list) and [example]().
 
 ### `system_dir`
 
