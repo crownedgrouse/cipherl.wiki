@@ -19,6 +19,7 @@ Possible reasons and associated atoms for message sending :
 * `disabled_node` : Node where message must be sent is disabled for security reason.
 * `pending_node` : Node is not already confirmed to be secure, as a challenge is running and not answered at this time.
 * `failing_cipher` : `cipherl` could not cipher the message (either crypt or sign).
+* `denied` : Message is not allowed to be sent (mainly `{cipherl_error, ...}`).
 
 ## Receive messages
 
@@ -36,7 +37,7 @@ receive
             end 
 end.
 ```
-Note : `cipherl` is returning `{cipherl_error, ...}` as `{error, ...}` could be a valid message from sender ... This to avoid any confusion (See also `decipher/2` for exception instead error tuple).
+Note : `cipherl` is returning `{cipherl_error, ...}` as `{error, ...}` could be a valid message from sender ... This to avoid any confusion (See also `decipher/2` for exception instead error tuple). Be aware that trying to send a `{cipherl_error, ...}` message via `cipherl` will be denied with error `denied`, this to avoid a sender to voluntarily create exception or crash ar recipient side.
 
 Possible reasons and associated atoms for message received : 
 
