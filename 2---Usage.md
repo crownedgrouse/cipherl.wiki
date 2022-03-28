@@ -39,7 +39,7 @@ end.
 ```
 > 🧠  `cipherl` is returning `{cipherl_error, ...}` as `{error, ...}` could be a valid message from sender ... This to avoid any confusion (See also `decipher/2` for exception instead error tuple). 
 
-> ⚠️  Be aware that trying to send a `{cipherl_error, ...}` message via `cipherl` will be denied with error `denied`, this to avoid a sender to voluntarily create exception or crash at recipient side.
+> ⚠️  Be aware that trying to send a `{cipherl_error, ...}` message via `cipherl` will be refused with error `denied`, this to avoid a sender to voluntarily create exception or crash at recipient side.
 
 Possible reasons and associated atoms for message received : 
 
