@@ -172,7 +172,7 @@ Handlers added **do not replace** actions done by `cipherl`.
 | {`passphrase_unsafe`, *Procs* } | Passphrase module is abnormally loaded after init | Alert log + Notice log of possible process(es) using module + module unload | *Procs* is list of processes using module, if any, otherwise [] | 
 | {`config_change`, *Diff* } | `cipherl` configuration was changed since init | Warning log | *Diff* is list of `{key, value}` changed |
 | {`rpc_disabled`, { *Pid*, *ONode*, *DNode* }} | rpc/erpc is disabled but was tried to be used to apply a `cipherl` function | Warning log | *Pid* is local Pid that launched rpc, *ONode* is offending node, *DNode* is the expected destination node of discarded message |
-| {cipherl_stopped, *Module*} | `cipherl`application or part in supervision tree was stopped | Alert log | *Module* is the one where stop occured |
+| {`cipherl_stopped`, *Module*} | `cipherl`application or part in supervision tree was stopped | Alert log | *Module* is the one where stop occured |
 
 ### Security handler example
 Below is an example of a private security handler for all or part of `cipherl` events.
