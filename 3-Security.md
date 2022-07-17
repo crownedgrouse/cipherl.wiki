@@ -89,7 +89,7 @@ passwd(_) -> [].
 
 Passphrase module is aimed to be used only at keystore init, then unloaded, before `cipherl_srv` start.
 
-It is **strongly** recommended to take benefit of this to harden this module. Goal is to avoid later loading of it by a `rpc` command from a pending (rogue) node in order to steal passphrase.
+It is **strongly** recommended to take benefit of this to harden this module. Goal is to avoid later loading of it by a `rpc` command or manually from remote shell, in order to steal passphrase.
 
 A good approach is to check if `cipherl_srv` is living at load time (see below example).
 
