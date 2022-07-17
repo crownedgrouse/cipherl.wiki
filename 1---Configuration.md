@@ -27,11 +27,11 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 
 If enabled (true), `cipherl` will add new entries in `USERDIR/known_hosts` for nodes allowed to connect (i.e verified).
 
-If disabled (false), only nodes with host already recorded in `USERDIR/known_hosts` will be authorized. This imply to manage `USERDIR/known_hosts` manually. 
+If disabled (false), only nodes with host already recorded in `USERDIR/known_hosts` will be authorized. This imply to manage `USERDIR/known_hosts` manually, or having composed it after a learning mode period. 
 
 > :warning: if `add_host_key=false`, remind to add all valid hosts , in particular if your Erlang network use distribution to fallback nodes that could be easily forgotten.
 
-> :bulb: `add_host_key=true` could be used in *learning mode* at beginning to create `USERDIR/known_hosts`, then switched off for production. Files created **should** be however verified manually after that.
+> :bulb: `add_host_key=true` could be used in *learning mode* at beginning to create `USERDIR/known_hosts`, then disabled for production. Files created **should** be however verified manually after that.
 
 ### `hidden_node`
 
