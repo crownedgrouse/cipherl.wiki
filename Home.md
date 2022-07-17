@@ -4,5 +4,5 @@
 
 Security is hard to achieve, `cipherl` is still in Bêta release. Your feedback is welcome !
 
-For **security issue**, please DM me (@crownedgrouse) on [Slack](https://slack.com).
+For **security issue**, please DM me (@crownedgrouse) on [Slack](https://slack.com) or [Erlang forum](https://erlangforums.com) .
 
