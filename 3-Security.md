@@ -198,6 +198,23 @@ terminate(_Args, _State) ->
     ok.
 ```
 
+## About algorithms
 
+Be aware that some algorithms can be deprecated depending Erlang/OTP release used.
+For instance SHA1 sign/verify for RSA and DSA are supported but disabled by default starting OTP 24.0.
+See [ssh_app configuration](https://www.erlang.org/doc/man/ssh_app#configuration).
+
+Some extra config for `ssh` is required in your `sys.config` to allowed disabled algorithms.
+
+Example for SHA1 sign/verify for RSA: 
+```erlang
+{ssh, [{modify_algorithms, 
+	  [{append, [{kex,['diffie-hellman-group1-sha1']}]}
+	  ,{prepend, [{public_key,['ssh-rsa']}]}
+	  ]
+      }
+      ]
+}
+```
 
 
