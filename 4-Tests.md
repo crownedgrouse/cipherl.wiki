@@ -44,3 +44,5 @@ Common tests use a `-DTEST=1` compilation option that change `cipherl` code :
 * Application start will raise a log (warning level) : _"!!! Compiled for common tests. Do not use in production."_
 
 Reason is to permit to stop node Bob during tests when Bob would have been disconnected by Alice.
+
+:warning: Do not use `debug` or `TEST` compilation directive for release aimed to go in Production.
