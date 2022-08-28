@@ -93,7 +93,7 @@ It is **strongly** recommended to take benefit of this to harden this module. Go
 
 A good approach is to check if `cipherl_srv` is living at load time (see below example).
 
-Stopping `cipherl_srv` will be logged at level alert, a security event `{cipherl_stopped, Module}` raised to handlers and, in case of a kill, will be restarted immediately.
+Stopping `cipherl_srv` will be logged at level alert, a security event `{cipherl_stopped, {Module, Reason}}` raised to handlers and, in case of a kill, will be restarted immediately.
 
 ```erlang
 -on_load(onload/0).
@@ -172,7 +172,7 @@ Handlers added **do not replace** actions done by `cipherl`.
 | {`passphrase_unsafe`, *Procs* } | Passphrase module is abnormally loaded after init | Alert log + Notice log of possible process(es) using module + module unload | *Procs* is list of processes using module, if any, otherwise [] | 
 | {`config_change`, *Diff* } | `cipherl` configuration was changed since init | Warning log | *Diff* is list of `{key, value}` changed |
 | {`rpc_disabled`, { *Pid*, *ONode*, *DNode* }} | rpc/erpc is disabled but was tried to be used to apply a `cipherl` function | Warning log | *Pid* is local Pid that launched rpc, *ONode* is offending node, *DNode* is the expected destination node of discarded message |
-| {`cipherl_stopped`, *Module*} | `cipherl`application or part in supervision tree was stopped | Alert log | *Module* is the one where stop occured |
+| {`cipherl_stopped`, {*Module*, *Reason*}} | `cipherl`application or part in supervision tree was stopped | Alert log | *Module* is the one where stop occured |
 
 ### Security handler example
 Below is an example of a private security handler for all or part of `cipherl` events.
