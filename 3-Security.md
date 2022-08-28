@@ -93,7 +93,7 @@ It is **strongly** recommended to take benefit of this to harden this module. Go
 
 A good approach is to check if `cipherl_srv` is living at load time (see below example).
 
-Stopping `cipherl_srv` will be logged at level alert, a security event `{cipherl_stopped, Module}` raised to handlers and, especially, **normal stop of this process is only allowed by a valid cipherl message** and, in case of a kill, will be restarted immediately.
+Stopping `cipherl_srv` will be logged at level alert, a security event `{cipherl_stopped, Module}` raised to handlers and, in case of a kill, will be restarted immediately.
 
 ```erlang
 -on_load(onload/0).
