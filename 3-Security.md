@@ -129,6 +129,7 @@ Module passphrase is to be given to `cipherl` using `mod_passphrase` configurati
 - Module is not found
 - Module is not a `cipherl_passphrase` behavior
 - Abstract code is available uncrypted (see hereafter [Hide or remove debug infos](#hide-or-remove-debug-infos))
+- Module is sticky (i.e in a sticky directory)
 
 > :eyes: Once password for current node is known and securely stored in a sensitive process, module will be unloaded before allowing any node to connect. Verification will be done that is still unloaded at time of security checks. 
 
