@@ -135,6 +135,8 @@ Module passphrase is to be given to `cipherl` using `mod_passphrase` configurati
 
 > :rotating_light:  An emergency log and a security event `passphrase_unsafe` will be raise to security handlers if module is loaded after init.
 
+> 🧠 Remind to not set this module in a sticky directory.
+
 #### Hide or remove debug infos
 
 Goal is to avoid an attacker to easily reconstruct code source of the module.
