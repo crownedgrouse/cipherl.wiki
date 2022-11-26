@@ -51,7 +51,7 @@ Functions to be used to treat received message (1st argument : the `cipherl_msg`
 
 `decipher(#cipherl_msg{}) -> any().` 
 
-* `decipher/2` : Same than decipher/1, but with second argument a boolean for error returned as a tuple (true, and default) or exception raised on error (false).
+* `decipher/2` : Same than decipher/1, but with second argument a boolean for error returned as a tuple (true) or exception raised on error (false).
 
 `decipher(#cipherl_msg{}, boolean()) -> any() | no_return().`
 
