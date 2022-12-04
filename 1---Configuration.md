@@ -104,7 +104,9 @@ Directory holding the user's files. [See Erlang documentation](https://www.erlan
 
 ### `check_rs`
 
-Check that a restricted shell is used at start and at each security check. `cipherl` will fail to start if this option is `true` (default !) and no restricted shell is found. 
+Check that a restricted shell is used at start and at each security check. 
+
+`cipherl` will fail to start if this option is `true` (default !) and no restricted shell is found. 
 
 > :brain: Restricted shell must be invoked at start with erl argument `-stdlib restricted_shell ...`
 
