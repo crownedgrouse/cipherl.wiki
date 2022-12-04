@@ -22,6 +22,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | [`ssh_dir`](#ssh_dir) | Atom [`system`\|`user`] | `user` | 0.0.1 | SSH directory allowed to be used for keys |
 | [`ssh_pubkey_alg`](#ssh_pubkey_alg) | Atom | ssh-ecdsa-nistp521 | 0.0.1 | SSH public algorithm used | 
 | [`user_dir`](#user_dir) | String | /home/*LOCALUSER*/.ssh | 0.0.1 | User directory where SSH private key is stored |
+| [`check_rs`](#check_rs) | Boolean | true | 0.0.1 | Check a restricted shell is used |
 
 ### `add_host_key`
 
@@ -100,6 +101,14 @@ SSH public key algorithm to be used. Default to `ssh-ecdsa-nistp521`.
 ### `user_dir`
 
 Directory holding the user's files. [See Erlang documentation](https://www.erlang.org/doc/man/ssh_file.html#USERDIR).
+
+### `check_rs`
+
+Check that a restricted shell is used at start and at each security check. `cipherl` will fail to start if this option is `true` (default !) and no restricted shell is found. 
+
+> :brain: Restricted shell must be invoked at start with erl argument `-stdlib restricted_shell ...`
+
+> :warning: Disable use of a restricted shell is a serious security breach. **You are aware, do not blame `cipherl`!**
 
 
 
