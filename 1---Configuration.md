@@ -110,7 +110,9 @@ Check that a restricted shell is used at start and at each security check.
 
 > :brain: Restricted shell must be invoked at start with erl argument `-stdlib restricted_shell ...`
 
-> :warning: Disable use of a restricted shell is a serious security breach. **You are aware, do not blame `cipherl`!**
+> :warning: Disable use of a restricted shell is a serious security breach. A warning will be raised with a disclaimer in such case. **You are aware, do not blame `cipherl` !**
+
+> :bulb: You can write your own [restricted shell](https://www.erlang.org/doc/man/shell.html#restricted-shell), but it is strongly recommended to extend a `cipherl_rs` copy. A warning will be raised at start if module found is not named `cipherl_rs`, with a disclaimer.
 
 
 
