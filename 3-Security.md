@@ -41,6 +41,8 @@ Note that `vm.args` in sample of project contains this start option.
 
 > :warning: Starting a node with `-noshell` **DOES NOT DISABLE START OF A SHELL FROM A REMOTE NODE** knowing the cookie. It does not help for security.
 
+> 🧠 Config option `check_rs` (true by default) will check that a callback exists for restricted shell. Fatal at start if no callback found.
+
 ## Private key passphrase
 
 ***It is strongly recommanded to use private key(s) protected with a passphrase.***
