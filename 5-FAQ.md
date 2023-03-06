@@ -18,5 +18,5 @@ A node is considered rogue by `cipherl` when
 
 This is not an issue that a node is connected and is not authenticated, as `cipherl` will refuse to send a crypt message to it, and decrypt a message from such a node.
 
-**It is up to you to allow or not your(s) application(s) to receive others messages than `cipherl_msg` **
+**It is up to you to allow or not your(s) application(s) to receive others messages than `cipherl_msg`**
 
