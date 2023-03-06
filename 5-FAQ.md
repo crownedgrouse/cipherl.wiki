@@ -20,3 +20,5 @@ This is not an issue that a node is connected and is not authenticated, as `ciph
 
 **It is up to you to allow or not your(s) application(s) to receive others messages than `cipherl_msg`**
 
+Note : As `conn_timeout`and `hello_timeout` events are sent also to security handlers, you can decide if a node connected without authentication is an issue, and do appropriate actions if required.
+
