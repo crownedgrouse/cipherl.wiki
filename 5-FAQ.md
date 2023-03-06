@@ -10,7 +10,9 @@ A node is considered rogue by `cipherl` when
 
 ### Can a node be connected unauthenticated ?
 
-Yes ! `cipherl` monitor any `nodeup` (as well `nodedown`) events and detects if a `cipherl` is running or not on this node.
+**Yes !** 
+
+`cipherl` monitor any `nodeup` (as well `nodedown`) events and detects if a `cipherl` is running or not on this node.
 
 `cipherl` send an authentication process only if a `cipherl` is running, otherwise give up after a timeout (and potentially having tried several time depending `attempts` parameter).
 
