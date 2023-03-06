@@ -51,6 +51,8 @@ A value of 3 mean that 3 attempts will be done (including the one at end of Time
 
 ⚠️ A value greater than 10 will be considered 10.
 
+👀 Event `conn_timeout`  is raised on security handler(s) when `cipherl` is not running on connecting Node at Timeout. This is not necessary an issue (See [FAQ](https://github.com/crownedgrouse/cipherl/wiki/5-FAQ#can-a-node-be-connected-unauthenticated-) about this).
+
 ### `hidden_node`
 
 If enabled (true), `cipherl` will allow hidden node.
