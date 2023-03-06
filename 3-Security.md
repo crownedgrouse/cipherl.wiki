@@ -179,6 +179,8 @@ Handlers added **do not replace** actions done by `cipherl`.
 | {`rpc_disabled`, { *Pid*, *ONode*, *DNode* }} | rpc/erpc is disabled but was tried to be used to apply a `cipherl` function | Warning log | *Pid* is local Pid that launched rpc, *ONode* is offending node, *DNode* is the expected destination node of discarded message |
 | {`cipherl_stopped`, {*Module*, *Reason*}} | `cipherl`application or part in supervision tree was stopped | Alert log | *Module* is the one where stop occured |
 | {`handler_missing`, *Handlers* } | Mandatory security handler(s) missing | Alert log | *Handlers* is list of mandatory handlers missing |
+| {`conn_timeout`, *Nodename* } | `cipherl` is not running on this node after timeout | Notice log | This is not always an issue (see FAQ) |
+| {`hello_timeout`, *Nodename* } | `cipherl` is running on this node but did not answer after timeout | Warning log | This is abnormal |
 
 ### Security handler example
 Below is an example of a private security handler for all or part of `cipherl` events.
