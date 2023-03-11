@@ -45,3 +45,15 @@ Below is described the general process for authentication between the well known
 | cipherl | :arrow_left:  nodeup  | Node start | 
 | cipherl | cipherl_hello :arrow_right: | cipherl | 
 | cipherl | :arrow_left: cipherl_auth | cipherl |
+
+1. `cipherl` A monitor node connection
+2. `cipherl` A receive `nodeup` event and mark B as pending node
+3. `cipherl` A check B is joining global naming
+4. `cipherl` A find PID to use to send challenge to B
+5. `cipherl` A send a `cipherl_hello` to B, containing A public key, a Nonce and SSH algos handled at A
+6. `cipherl` B check SSH algos at A is compatible, and if not mark A as `failing_cipher` node
+7. `cipherl` B send back to A a `cipherl_auth` message, with its own public key, a Nonce and a payload of both Nonce A and B and a mandatory random value, crypted with A public key and signed by B
+8. `cipherl` A verify signature, decrypt payload with its private key. B considered Rogue if signature invalid.
+9. `cipherl` A verify that Nonce A in payload is the one sent in `cipherl_hello` and random value is not empty, and clear Nonce B is the same than the one in crypted payload
+10. If OK, `cipherl` A store Nonce B as new reference and mark B as valid node
+11. `cipherl` A send back to B a `cipherl_auth` message using B's public key received in 7.  
