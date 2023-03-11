@@ -58,3 +58,5 @@ Below is described the general process for authentication between the well known
 9. `cipherl` **A** verify that Nonce **A** in payload is the one sent in his `cipherl_hello` and random value is not empty, and clear Nonce **B** is the same than the one in crypted payload
 10. If OK, `cipherl` **A** store Nonce **B** as new reference and mark **B** as valid node
 11. `cipherl` **A** send back to **B** a `cipherl_auth` message using **B**'s public key received in 7.  
+
+:bulb: Any node can start a challenge first by sending a `cipherl_hello`, as hidden nodes are not raising a nodeup event.
