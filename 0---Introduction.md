@@ -43,5 +43,5 @@ Below is described the general process for authentication between the well known
 | Alice | Message | Bob | 
 | :---: | :---: | :---: | 
 | cipherl | :arrow_left:  nodeup  | Node start | 
-| cipherl | hello_msg :arrow_right: | cipherl | 
-| cipherl | :arrow_left: auth_msg | cipherl |
+| cipherl | cipherl_hello :arrow_right: | cipherl | 
+| cipherl | :arrow_left: cipherl_auth | cipherl |
