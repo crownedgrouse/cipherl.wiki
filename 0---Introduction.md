@@ -62,3 +62,5 @@ Below is described the general process for authentication between the well known
 :bulb: Any node can start a challenge first by sending a `cipherl_hello`, as hidden nodes are not raising a nodeup event.
 
 :warning: Any node can re-challenge another node at any time
+
+:brain: `cipherl` A will re-challenge a node B if a PID change occured in global naming for B (a restart for instance)
