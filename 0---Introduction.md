@@ -45,6 +45,7 @@ Below is described the general process for authentication between the well known
 | cipherl | :arrow_left:  nodeup  | Node start | 
 | cipherl | cipherl_hello :arrow_right: | cipherl | 
 | cipherl | :arrow_left: cipherl_auth | cipherl |
+| cipherl | cipherl_auth :arrow_right: | cipherl |
 
 1. `cipherl` **A** monitor node connection
 2. `cipherl` **A** receive `nodeup` event and mark **B** as pending node
