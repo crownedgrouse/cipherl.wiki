@@ -40,3 +40,7 @@ Crypted payload contains also a mandatory non empty random seed, to make fraudul
 
 Below is described the general process for authentication between the well known Alice and Bob, both Erlang nodes.
 
+| Alice | Message | Bob | 
+| :---: | :---: | :---: | 
+| Node started | <- nodeup -- | Node start | 
+| |  |  | 
