@@ -42,5 +42,5 @@ Below is described the general process for authentication between the well known
 
 | Alice | Message | Bob | 
 | :---: | :---: | :---: | 
-| Node started | <- nodeup -- | Node start | 
+| Node started | :arrow_backward:  nodeup  | Node start | 
 | |  |  | 
