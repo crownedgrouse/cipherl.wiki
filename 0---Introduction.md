@@ -36,3 +36,7 @@ Crypted payload contains a monotonic nonce that must be increasing from former o
 
 Crypted payload contains also a mandatory non empty random seed, to make fraudulent decrypt attempts more complex. An empty seed in payload after decrypting will be considered a security issue and real message not delivered.
 
+## How it works ?
+
+Below is described the general process for authentication between the well known Alice and Bob, both Erlang nodes.
+
