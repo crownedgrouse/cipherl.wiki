@@ -90,7 +90,7 @@ Module to be used for private key(s) passphrase storage.
 
 Nonce is guaranteed to be monotocally increasing at node sending message, but if recipient is an application with several workers and/or several schedulers, messages with a nonce smaller than the last nonce known for sender node can be treated by `cipherl`.
 
-In such case message `cipherl` will refuse to return real message, but will return `nonce_error`.
+In such case `cipherl` will refuse to return real message, but will return `nonce_error`.
 
 If such problem happen too frequently, consider set `nonce_tolerance` to a positive integer. Then difference between current last nonce value and nonce found in message to be decrypted MUST be lower than this value in order `cipherl` to return real message.
 
