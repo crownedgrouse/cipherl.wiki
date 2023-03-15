@@ -27,18 +27,16 @@ If you want to use usual message sending operator `!`, a function to create `cip
 
 * `cipher/2`
 
-⚠️ As this function return same errors than above, a check of return value SHOULD be done before sending.
+⚠️ As this function return same errors than above, a check of return value SHOULD be done before sending, otherwise recipient SHOULD handle `cipherl_error` tuple, by not trying to decipher it.
 
 ```erlang
 
-Msg = case cipherl:cipher(Node, MyPayload) of
+case cipherl:cipher(Node, MyPayload) of
          {cipherl_error, _} ->  % Treat error
                                   ...
                                 ;
-         X -> X
-      end,
-
-Node ! Msg 
+         X -> Node ! X
+end
 
 ```
 
