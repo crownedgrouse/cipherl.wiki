@@ -26,6 +26,8 @@ Possible reasons and associated atoms for message sending :
 If you want to use usual message sending operator `!`, a function to create `cipherl_msg` is available.
 
 * `cipher/2`
+   * Argument 1: Node where payload will be sent
+   * Argument 2: Payload to be crypt with public key of Node, and signed
 
 ⚠️ As this function return same errors than above, a check of return value SHOULD be done before sending, otherwise recipient SHOULD handle `cipherl_error` tuple, by not trying to decipher it.
 
