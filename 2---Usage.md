@@ -21,6 +21,27 @@ Possible reasons and associated atoms for message sending :
 * `failing_cipher` : `cipherl` could not cipher the message (either crypt or sign).
 * `denied` : Message is not allowed to be sent (mainly `{cipherl_error, ...}`).
 
+## Using ! to send
+
+If you want to use usual message sending operator `!`, a function to create `cipherl_msg` is available.
+
+* `cipher/2`
+
+⚠️ As this function return same errors than above, a check of return value SHOULD be done before sending.
+
+```erlang
+
+Msg = case cipherl:cipher(Node, MyPayload) of
+         {cipherl_error, _} ->  % Treat error
+                                  ...
+                                ;
+         X -> X
+      end,
+
+Node ! Msg 
+
+```
+
 ## Receive messages
 
 A `cipherl` message is a record named `cipherl_msg`. It is a message like any message, but containing the (supposed) sender node, a payload and a signature.
