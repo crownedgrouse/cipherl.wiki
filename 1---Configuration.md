@@ -17,6 +17,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | [`hidden_node`](#hidden_node) | Boolean | false | 0.0.1 | Allow hidden node to connect |
 | [`local_node`](#local_node) | Boolean | false | 0.0.1 | Allow send and receive from local node |
 | [`mod_passphrase`](#mod_passphrase) | Atom | | 0.0.1 | Module to be used for private key passphrase(s) |
+| [`nonce_tolerance`](#nonce_tolerance) | Positive integer | 0 | 0.0.1 | Tolerance in nonce being smaller than current for node |
 | [`rpc_enabled`](#rpc_enabled) | Boolean | false | 0.0.1 | Allow `cipherl` to be called via `rpc`/`erpc` |
 | [`security_handler`](#security_handler) | Atom list | [] | 0.0.1 | List of security handlers to be added |
 | [`system_dir`](#system_dir) | String | /etc/ssh | 0.0.1 | System directory where SSH private host key is stored |
@@ -84,6 +85,18 @@ Module to be used for private key(s) passphrase storage.
 > :bulb: See also [Security](https://github.com/crownedgrouse/cipherl/wiki/3-Security#private-key-passphrase).
 
 > :brain: Remind to add your module as part of your release.
+
+### `nonce_tolerance`
+
+Nonce is guaranteed to be monotocally increasing at node sending message, but if recipient is an application with several workers and/or several schedulers, messages with a nonce smaller than the last nonce known for sender node can be treated by `cipherl`.
+
+In such case message `cipherl` will refuse to return real message, but will return `nonce_error`.
+
+If such problem happen too frequently, consider set `nonce_tolerance` to a positive integer. Then difference between current last nonce value and nonce found in message to be decrypted MUST be lower than this value in order `cipherl` to return real message.
+
+💡 logger entry at level `debug` will be raised when `cipherl` apply tolerance. 
+
+⚠️ this disposition is a security breach in non repudation. Use this with care, by setting a limited tolerance, and only if a replay of an already sent message is not a big issue during time tolerance.
 
 ### `rpc_enabled`
 
