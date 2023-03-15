@@ -65,6 +65,7 @@ end.
 Possible reasons and associated atoms for message received : 
 
 * `failing_decipher` : `cipherl` could not decipher the message (either decrypt or signature verification failed).
+* `nonce_error` : Nonce is smaller than the last known value for node.
 
 Functions to be used to treat received message (1st argument : the `cipherl_msg`) : 
 
