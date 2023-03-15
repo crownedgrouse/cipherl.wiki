@@ -13,7 +13,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | Option | Type | Default | Since | Description | 
 | ---: | :---: | :---: | :---: | --- |
 | [`add_host_key`](#add_host_key) | Boolean | false | 0.0.1 | Allow addition of new entries in `USERDIR/known_hosts` |
-| [`attempt`](#attempt) | Integer (0..10) | 1 | 0.0.1 | Attempts number during Timeout |
+| [`attempt`](#attempt) | Integer (0..100) | 10 | 0.0.1 | Attempts number during Timeout |
 | [`hidden_node`](#hidden_node) | Boolean | false | 0.0.1 | Allow hidden node to connect |
 | [`local_node`](#local_node) | Boolean | false | 0.0.1 | Allow send and receive from local node |
 | [`mod_passphrase`](#mod_passphrase) | Atom | | 0.0.1 | Module to be used for private key passphrase(s) |
@@ -41,17 +41,19 @@ Number of attempts to check a node is running `cipherl` after connecting to loca
 
 Timeout is based on [Net Tick Time](https://www.erlang.org/doc/man/net_kernel.html#get_net_ticktime-0), generally 60 seconds, but can be tuned.
 
-If set to 1 (default), `cipherl` will only try one another time at Timeout.
+If set to 1, `cipherl` will try only one another time at Timeout.
 
 If set to 0, `cipherl` will not wait any Timeout and require `cipherl` to be running at Node connection (**Dangerous !!!**).
 
 A value of 3 mean that 3 attempts will be done (including the one at end of Timeout), so each 20 seconds for a Net Tick Time of 60 seconds.
 
-💡  If 6 seconds (value 10) is still to long, consider reduce Net Tick Time.
+💡  If 0.6 seconds (max value 100) is still to long, consider reducing Net Tick Time.
 
-⚠️ A value greater than 10 will be considered 10.
+⚠️ A value greater than 100 will be considered 100.
 
 👀 Event `conn_timeout`  is raised on security handler(s) when `cipherl` is not running on connecting Node at Timeout. This is not necessary an issue (See [FAQ](https://github.com/crownedgrouse/cipherl/wiki/5-FAQ#can-a-node-be-connected-unauthenticated-) about this).
+
+🧠 attempt=0 should probably be used only when Erlang kernel `dist_auto_connect` pararameter is `never` and node connection is done when `cipherl` is garantied to be running on both Alice and Bob. Use with extrem care.
 
 ### `hidden_node`
 
