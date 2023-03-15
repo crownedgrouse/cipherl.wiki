@@ -98,6 +98,8 @@ If such problem happen too frequently, consider set `nonce_tolerance` to a posit
 
 ⚠️ this disposition is a security breach in non repudation. Use this with care, by setting a limited tolerance, and only if a replay of an already sent message is not a big issue during time tolerance.
 
+👀 it is recommand to let workers to ask sender to send another message instead, when receiving `nonce_error`
+
 ### `rpc_enabled`
 
 If enabled (true), `cipherl` is allowed to be called via `rpc`/`erpc`, otherwise not.  Default to false.
