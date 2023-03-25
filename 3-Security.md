@@ -174,6 +174,8 @@ Handlers added **do not replace** actions done by `cipherl`.
 | {`rogue_node`, *Nodename* } | Node considered rogue | Disconnect node and affect a random cookie to it + Notice log | |
 | {`unauthorized_host`, *Nodename* } | Host not authorized | | Come **after** a `rogue_node`event, as a reason |
 | {`unauthorized_hidden`, *Nodename* } | Hidden node not authorized | | Come **after** a `rogue_node`event, as a reason |
+| {`unauthorized_host`, {*Host*, *Port*, *KeyType*}} | Host was authorized | | Host was added to known hosts |
+| {`authorized_node`, *Nodename* } | | | |
 | {`passphrase_unsafe`, *Procs* } | Passphrase module is abnormally loaded after init | Alert log + Notice log of possible process(es) using module + module unload | *Procs* is list of processes using module, if any, otherwise [] | 
 | {`config_change`, *Diff* } | `cipherl` configuration was changed since init | Warning log | *Diff* is list of `{key, value}` changed |
 | {`rpc_disabled`, { *Pid*, *ONode*, *DNode* }} | rpc/erpc is disabled but was tried to be used to apply a `cipherl` function | Warning log | *Pid* is local Pid that launched rpc, *ONode* is offending node, *DNode* is the expected destination node of discarded message |
