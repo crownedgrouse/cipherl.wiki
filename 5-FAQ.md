@@ -14,7 +14,7 @@ A node is considered rogue by `cipherl` when
 
 `cipherl` monitor any `nodeup` (as well `nodedown`) events and detects if a `cipherl` is running or not on this node.
 
-`cipherl` send an authentication process only if a `cipherl` is running, otherwise give up after a timeout (and potentially having tried several time depending `attempt` parameter). If `trust_mode` is set to 0 (default), node will be considered rogue on such case timeout.
+`cipherl` send an authentication process only if a `cipherl` is running, otherwise give up after a timeout (and potentially having tried several time depending `attempt` parameter). If `trust_mode` is set to 0 (default), node will be considered rogue on such timeout.
 
 This is not necessary an issue that a node is connected and is not authenticated, as `cipherl` will refuse to send a crypt message to it, and decrypt a message from such a node.
 
