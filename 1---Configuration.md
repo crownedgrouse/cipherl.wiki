@@ -24,7 +24,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | [`system_dir`](#system_dir) | String | /etc/ssh | 0.0.1 | System directory where SSH private host key is stored |
 | [`ssh_dir`](#ssh_dir) | Atom [`system`\|`user`] | `user` | 0.0.1 | SSH directory allowed to be used for keys |
 | [`ssh_pubkey_alg`](#ssh_pubkey_alg) | Atom | ssh-ecdsa-nistp521 | 0.0.1 | SSH public algorithm used | 
-| [`trust_mode`](#trust_mode) | Positive integer | 0 | 0.0.1 | See description|
+| [`trust_mode`](#trust_mode) | Positive integer | [0|1] | 0.0.1 | See description|
 | [`user_dir`](#user_dir) | String | /home/*LOCALUSER*/.ssh | 0.0.1 | User directory where SSH private key is stored |
 
 
