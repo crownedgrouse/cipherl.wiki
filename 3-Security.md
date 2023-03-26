@@ -175,7 +175,7 @@ Handlers added **do not replace** actions done by `cipherl`.
 | {`authorized_host`, *Host*} | Host was successfully added to known_hosts| | |
 | {`cipherl_stopped`, {*Module*, *Reason*}} | `cipherl`application or part in supervision tree was stopped | Alert log | *Module* is the one where stop occured |
 | {`config_change`, *Diff* } | `cipherl` configuration was changed since init | Warning log | *Diff* is list of `{key, value}` changed |
-| {`conn_timeout`, *Nodename* } | `cipherl` is not running on this node after timeout | Notice log | This is not always an issue (see FAQ). As unauthenticated nodes can be allowed to connect. |
+| {`node_timeout`, *Nodename* } | `cipherl` is not running on this node after timeout | Notice log | This is not always an issue (see FAQ). As unauthenticated nodes can be allowed to connect. |
 | {`handler_missing`, *Handlers* } | Mandatory security handler(s) missing | Alert log | *Handlers* is list of mandatory handlers missing |
 | {`hello_timeout`, *Nodename* } | `cipherl` is running on this node but did not answer to Hello after timeout | Warning log | This is abnormal |
 | {`passphrase_unsafe`, *Procs* } | Passphrase module is abnormally loaded after init | Alert log + Notice log of possible process(es) using module + module unload | *Procs* is list of processes using module, if any, otherwise [] | 
