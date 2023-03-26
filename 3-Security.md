@@ -171,16 +171,18 @@ Handlers added **do not replace** actions done by `cipherl`.
 
 | Event | Description | Action done by `cipherl` | Comment |
 | :---  | :---        | :---                     | :--- |
+| {`authenticated_node`, *Nodename*} | Node is authenticated after challenge| | |
+| {`authorized_host`, *Host*} | Host was successfully added to known_hosts| | |
+| {`cipherl_stopped`, {*Module*, *Reason*}} | `cipherl`application or part in supervision tree was stopped | Alert log | *Module* is the one where stop occured |
+| {`config_change`, *Diff* } | `cipherl` configuration was changed since init | Warning log | *Diff* is list of `{key, value}` changed |
+| {`handler_missing`, *Handlers* } | Mandatory security handler(s) missing | Alert log | *Handlers* is list of mandatory handlers missing |
+| {`passphrase_unsafe`, *Procs* } | Passphrase module is abnormally loaded after init | Alert log + Notice log of possible process(es) using module + module unload | *Procs* is list of processes using module, if any, otherwise [] | 
 | {`rogue_node`, *Nodename* } | Node considered rogue | Disconnect node and affect a random cookie to it + Notice log | |
+| {`rpc_disabled`, { *Pid*, *ONode*, *DNode* }} | rpc/erpc is disabled but was tried to be used to apply a `cipherl` function | Warning log | *Pid* is local Pid that launched rpc, *ONode* is offending node, *DNode* is the expected destination node of discarded message |
+| {`unauthenticated_node`, *Nodename*} | Node cannot be authenticated | | A failure while adding in known_hosts |
 | {`unauthorized_host`, *Nodename* } | Host not authorized | | Come **after** a `rogue_node`event, as a reason |
 | {`unauthorized_hidden`, *Nodename* } | Hidden node not authorized | | Come **after** a `rogue_node`event, as a reason |
-| {`unauthorized_host`, {*Host*, *Port*, *KeyType*}} | Host was authorized | | Host was added to known hosts |
-| {`authorized_node`, *Nodename* } | | | |
-| {`passphrase_unsafe`, *Procs* } | Passphrase module is abnormally loaded after init | Alert log + Notice log of possible process(es) using module + module unload | *Procs* is list of processes using module, if any, otherwise [] | 
-| {`config_change`, *Diff* } | `cipherl` configuration was changed since init | Warning log | *Diff* is list of `{key, value}` changed |
-| {`rpc_disabled`, { *Pid*, *ONode*, *DNode* }} | rpc/erpc is disabled but was tried to be used to apply a `cipherl` function | Warning log | *Pid* is local Pid that launched rpc, *ONode* is offending node, *DNode* is the expected destination node of discarded message |
-| {`cipherl_stopped`, {*Module*, *Reason*}} | `cipherl`application or part in supervision tree was stopped | Alert log | *Module* is the one where stop occured |
-| {`handler_missing`, *Handlers* } | Mandatory security handler(s) missing | Alert log | *Handlers* is list of mandatory handlers missing |
+| {`unauthorized_host`, *Host*} | Host is not found in known_hosts | | |
 | {`conn_timeout`, *Nodename* } | `cipherl` is not running on this node after timeout | Notice log | This is not always an issue (see FAQ). As unauthenticated nodes can be allowed to connect. |
 | {`hello_timeout`, *Nodename* } | `cipherl` is running on this node but did not answer to Hello after timeout | Warning log | This is abnormal |
 
