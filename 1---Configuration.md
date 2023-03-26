@@ -148,11 +148,18 @@ SSH public key algorithm to be used. Default to `ssh-ecdsa-nistp521`.
 
 > :brain: Be careful that passphrase returned by `mod_passphrase` **must** be compatible with algorithm chosen here.
 
+### `trust_mode`
+
+Default to 0. Set the security level among : 
+
+0. Only authenticated nodes are allowed to connect to node
+1. Non authenticated nodes are not considered rogue after `node_timeout`
+
 ### `user_dir`
 
 Directory holding the user's files. [See Erlang documentation](https://www.erlang.org/doc/man/ssh_file.html#USERDIR).
 
-### `trust_mode`
+
 
 
 
