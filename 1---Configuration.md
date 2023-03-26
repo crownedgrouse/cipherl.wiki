@@ -14,6 +14,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | ---: | :---: | :---: | :---: | --- |
 | [`add_host_key`](#add_host_key) | Boolean | false | 0.0.1 | Allow addition of new entries in `USERDIR/known_hosts` |
 | [`attempt`](#attempt) | Integer (0..100) | 10 | 0.0.1 | Attempts number during Timeout |
+| [`check_rs`](#check_rs) | Boolean | true | 0.0.1 | Check a restricted shell is used |
 | [`hidden_node`](#hidden_node) | Boolean | false | 0.0.1 | Allow hidden node to connect |
 | [`local_node`](#local_node) | Boolean | false | 0.0.1 | Allow send and receive from local node |
 | [`mod_passphrase`](#mod_passphrase) | Atom | | 0.0.1 | Module to be used for private key passphrase(s) |
@@ -23,8 +24,9 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | [`system_dir`](#system_dir) | String | /etc/ssh | 0.0.1 | System directory where SSH private host key is stored |
 | [`ssh_dir`](#ssh_dir) | Atom [`system`\|`user`] | `user` | 0.0.1 | SSH directory allowed to be used for keys |
 | [`ssh_pubkey_alg`](#ssh_pubkey_alg) | Atom | ssh-ecdsa-nistp521 | 0.0.1 | SSH public algorithm used | 
+| [`trust_mode`](#trust_mode) | Positive integer | 0 | 0.0.1 | See description|
 | [`user_dir`](#user_dir) | String | /home/*LOCALUSER*/.ssh | 0.0.1 | User directory where SSH private key is stored |
-| [`check_rs`](#check_rs) | Boolean | true | 0.0.1 | Check a restricted shell is used |
+
 
 ### `add_host_key`
 
@@ -55,6 +57,18 @@ A value of 3 mean that 3 attempts will be done (including the one at end of Time
 👀 Event `conn_timeout`  is raised on security handler(s) when `cipherl` is not running on connecting Node at Timeout. This is not necessary an issue (See [FAQ](https://github.com/crownedgrouse/cipherl/wiki/5-FAQ#can-a-node-be-connected-unauthenticated-) about this).
 
 🧠 attempt=0 should probably be used only when Erlang kernel `dist_auto_connect` pararameter is `never` and node connection is done when `cipherl` is garantied to be running on both Alice and Bob. Use with extrem care.
+
+### `check_rs`
+
+Check that a restricted shell is used at start and at each security check. 
+
+`cipherl` will fail to start if this option is `true` (default !) and no restricted shell is found. 
+
+> :brain: Restricted shell must be invoked at start with erl argument `-stdlib restricted_shell ...`
+
+> :warning: Disable use of a restricted shell is a serious security breach. A warning will be raised with a disclaimer in such case. **You are aware, do not blame `cipherl` !**
+
+> :bulb: You can write your own [restricted shell](https://www.erlang.org/doc/man/shell.html#restricted-shell), but it is strongly recommended to extend a `cipherl_rs` copy. A warning will be raised at start if module found is not named `cipherl_rs`, with a disclaimer.
 
 ### `hidden_node`
 
@@ -138,17 +152,9 @@ SSH public key algorithm to be used. Default to `ssh-ecdsa-nistp521`.
 
 Directory holding the user's files. [See Erlang documentation](https://www.erlang.org/doc/man/ssh_file.html#USERDIR).
 
-### `check_rs`
+### `trust_mode`
 
-Check that a restricted shell is used at start and at each security check. 
 
-`cipherl` will fail to start if this option is `true` (default !) and no restricted shell is found. 
-
-> :brain: Restricted shell must be invoked at start with erl argument `-stdlib restricted_shell ...`
-
-> :warning: Disable use of a restricted shell is a serious security breach. A warning will be raised with a disclaimer in such case. **You are aware, do not blame `cipherl` !**
-
-> :bulb: You can write your own [restricted shell](https://www.erlang.org/doc/man/shell.html#restricted-shell), but it is strongly recommended to extend a `cipherl_rs` copy. A warning will be raised at start if module found is not named `cipherl_rs`, with a disclaimer.
 
 
 
