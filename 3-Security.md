@@ -209,6 +209,17 @@ terminate(_Args, _State) ->
     ok.
 ```
 
+## Node connection strategy
+
+It is strongly encouraged to configure Erlang Kernel with `{dist_auto_connect, once}`.
+So that disconnected rogue nodes cannot reconnect automatically.
+To allow a disconnected node to connect again, use : 
+
+```erlang
+net_kernel:connect_node('bob@acme').
+```
+Not using this Kernel configuration will allow rogue node to still connect afterthat, however no exchange of cipherl message will be allowed with.
+
 ## About algorithms
 
 Be aware that some algorithms can be deprecated depending Erlang/OTP release used.
