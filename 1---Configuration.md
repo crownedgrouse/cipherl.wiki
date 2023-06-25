@@ -50,7 +50,7 @@ If set to 0, `cipherl` will not wait any Timeout and require `cipherl` to be run
 
 A value of 3 mean that 3 attempts will be done (including the one at end of Timeout), so each 20 seconds for a Net Tick Time of 60 seconds.
 
-💡  If 0.6 seconds (max value 100) is still to long, consider reducing Net Tick Time (but must be done on all nodes).
+💡  If 0.6 seconds (max value 100) is still toO long, consider reducing Net Tick Time (but must be done on all nodes).
 
 ⚠️ A value greater than 100 will be considered 100.
 
