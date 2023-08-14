@@ -57,26 +57,26 @@ Module name must be provided in config to `cipherl` application, but if one of u
 > :brain: Do not forget to remove source code (at least for this module) from your release, otherwise security is useless. Adding `{include_src, false}.` in `relx.config` is the simplest way (but apply to all modules).
 
 ### `cipherl_passphrase` behavior
-`cipherl_passphrase` is a very simple behavior requiring your module to export a `passwd/1` function receiving an atom node name as uniq argument and returning a tuple as documented in [pubkey_passphrase_client_options()](https://www.erlang.org/doc/man/ssh_file.html#type-pubkey_passphrase_client_options), or empty list for no passphrase.
+`cipherl_passphrase` is a very simple behavior requiring your module to export a `passwd/2` function receiving a public algorithm atom and an atom node name as arguments and returning a tuple as documented in [pubkey_passphrase_client_options()](https://www.erlang.org/doc/man/ssh_file.html#type-pubkey_passphrase_client_options), or empty list for no passphrase.
 
 ```erlang
 -module(cipherl_passphrase).
 
--callback passwd(A :: atom()) -> 
+-callback passwd(KeyType:: atom(), Node :: node()) -> 
     [] |
-    {dsa_pass_phrase, B :: string()} |
-    {rsa_pass_phrase, B :: string()} |
-    {ecdsa_pass_phrase, B :: string()}.
+    {dsa_pass_phrase, PassPhrase :: string()} |
+    {rsa_pass_phrase, PassPhrase :: string()} |
+    {ecdsa_pass_phrase, PassPhrase :: string()}.
 ```
 Example : 
 
 ```erlang
 -module(mysecret).
 -behavior(cipherl_passphrase).
--export([passwd/1]).
+-export([passwd/2]).
 
-passwd(node1@myhost) -> {ecdsa_pass_phrase, "qsdq5454qsd4qdqd54q4dxZZZFFFD5555"};
-passwd(_) -> [].
+passwd(_, node1@myhost) -> {ecdsa_pass_phrase, "qsdq5454qsd4qdqd54q4dxZZZFFFD5555"};
+passwd(_, _) -> [].
 ```
 
 > :bulb: Returning an empty password will tell `cipherl` there is no password for such private key for node.
