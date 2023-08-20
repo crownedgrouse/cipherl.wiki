@@ -141,7 +141,7 @@ Module passphrase is to be given to `cipherl` using `mod_passphrase` configurati
 
 #### Hide or remove debug infos
 
-Goal is to avoid an attacker to easily reconstruct code source of the module.
+Goal is to avoid an attacker to easily reconstruct source code of the module.
 
 * Hide debug infos
 
