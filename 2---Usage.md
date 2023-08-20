@@ -32,7 +32,6 @@ If you want to use usual message sending operator `!`, a function to create `cip
 ⚠️ As this function return same errors than above, a check of return value SHOULD be done before sending, otherwise recipient can involuntarily receive a `cipherl_error` tuple, and maybe misunderstand or crash.
 
 ```erlang
-% 
 case cipherl:cipher(Node, MyPayload) of
          {cipherl_error, _} ->  % Treat error
                                   ...
