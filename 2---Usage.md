@@ -29,10 +29,10 @@ If you want to use usual message sending operator `!`, a function to create `cip
    * Argument 1: Node where payload will be sent
    * Argument 2: Payload to be crypt with public key of Node, and signed
 
-⚠️ As this function return same errors than above, a check of return value SHOULD be done before sending, otherwise recipient SHOULD handle `cipherl_error` tuple, by not trying to decipher it.
+⚠️ As this function return same errors than above, a check of return value SHOULD be done before sending, otherwise recipient can involuntarily receive a `cipherl_error` tuple, and maybe misunderstand or crash.
 
 ```erlang
-
+% 
 case cipherl:cipher(Node, MyPayload) of
          {cipherl_error, _} ->  % Treat error
                                   ...
