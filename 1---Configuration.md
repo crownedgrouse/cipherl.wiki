@@ -119,7 +119,7 @@ If such problem happen too frequently, consider set `nonce_tolerance` to a posit
 
 💡 logger entry at level `debug` will be raised when `cipherl` apply tolerance. 
 
-⚠️ this disposition is a security breach in non repudation. Use this with care, by setting a limited tolerance, and only if a replay of an already sent message is not a big issue during time tolerance.
+⚠️ this disposition is a security breach in non repudiation. Use this with care, by setting a limited tolerance, and only if a replay of an already sent message is not a big issue during time tolerance.
 
 👀 it is recommended to let workers to ask sender to send another message instead, when receiving `nonce_error`
 
