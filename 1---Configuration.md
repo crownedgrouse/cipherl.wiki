@@ -103,17 +103,17 @@ Module to be used for private key(s) passphrase storage.
 
 ### `nonce_sched_id`
 
-Default to `false`. If `true`, treat nonce reference per scheduler Id. This means that control that nonce is increasing is done per scheduler Id locally. This can avoid false positive errors among several workers under heavy load message treatment.
+Default to `false`. If `true`, treat nonce reference, for a remote node, per scheduler Id. This means that control that nonce is increasing is done per scheduler Id locally. This can avoid false positive errors among several workers under heavy load message treatment.
 
-> :bulb: If used, `nonce_tolerance` (see hereafter) is used per scheduler Id too. 
+> :bulb: If used in conjunction, `nonce_tolerance` (see hereafter) is used per scheduler Id too. 
 
 > :brain: `nonce_sched_id` is NOT an alternative to `nonce_tolerance`. Depending time to treat messages among several workers, even on same scheduler Id, a `nonce_error` can still occurs. Both options are then allowed at same time.
 
 ### `nonce_tolerance`
 
-Nonce is guaranteed to be monotocally increasing at node sending message, but if recipient is an application with several workers and/or several schedulers, messages with a nonce smaller than the last nonce known for sender node can be treated by `cipherl`.
+Nonce is guaranteed to be monotonically increasing at node sending message, but order of treatment cannot be guaranteed at recipient side, depending architecture of application using `cipherl` (number of schedulers, workers and time to treat messages...).
 
-In such case `cipherl` will refuse to return real message, but will return `nonce_error`.
+So if recipient is an application with several workers and/or several schedulers, a valid message with a nonce smaller than the last nonce known for sender node can be treated by `cipherl`. In such case `cipherl` will refuse to return real message, but will return `nonce_error`.
 
 If such problem happen too frequently, consider set `nonce_tolerance` to a positive integer. Then difference between current last nonce value and nonce found in message to be decrypted MUST be lower than this value in order `cipherl` to return real message.
 
@@ -121,7 +121,7 @@ If such problem happen too frequently, consider set `nonce_tolerance` to a posit
 
 ⚠️ this disposition is a security breach in non repudation. Use this with care, by setting a limited tolerance, and only if a replay of an already sent message is not a big issue during time tolerance.
 
-👀 it is recommand to let workers to ask sender to send another message instead, when receiving `nonce_error`
+👀 it is recommended to let workers to ask sender to send another message instead, when receiving `nonce_error`
 
 ### `rpc_enabled`
 
