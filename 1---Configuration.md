@@ -18,6 +18,7 @@ Below parameter can be set in `sys.config` for `cipherl` application key entry.
 | [`hidden_node`](#hidden_node) | Boolean | false | 0.0.1 | Allow hidden node to connect |
 | [`local_node`](#local_node) | Boolean | false | 0.0.1 | Allow send and receive from local node |
 | [`mod_passphrase`](#mod_passphrase) | Atom | | 0.0.1 | Module to be used for private key passphrase(s) |
+| [`nonce_sched_id`](#nonce_sched_id) | Boolean | false | 0.0.1 | Treat nonce reference per scheduler_id |
 | [`nonce_tolerance`](#nonce_tolerance) | Positive integer | 0 | 0.0.1 | Tolerance in nonce being smaller than current for node |
 | [`rpc_enabled`](#rpc_enabled) | Boolean | false | 0.0.1 | Allow `cipherl` to be called via `rpc`/`erpc` |
 | [`security_handler`](#security_handler) | Atom list | [] | 0.0.1 | List of security handlers to be added |
@@ -99,6 +100,14 @@ Module to be used for private key(s) passphrase storage.
 > :bulb: See also [Security](https://github.com/crownedgrouse/cipherl/wiki/3-Security#private-key-passphrase).
 
 > :brain: Remind to add your module as part of your release.
+
+### `nonce_sched_id`
+
+Default to `false`. If `true`, treat nonce reference per scheduler Id. This means that control that nonce is increasing is done per scheduler Id locally. This can avoid false positive errors among several workers under heavy load message treatment.
+
+> :bulb: If used, `nonce_tolerance` (see hereafter) is used per scheduler Id too. 
+
+> :brain: `nonce_sched_id` is NOT an alternative to `nonce_tolerance`. Depending time to treat messages among several workers, even on same scheduler Id, a `nonce_error` can still occurs. Both options are then allowed at same time.
 
 ### `nonce_tolerance`
 
