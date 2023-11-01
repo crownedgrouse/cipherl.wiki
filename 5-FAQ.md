@@ -5,7 +5,7 @@
 ### When is a node considered "rogue" ?
 
 A node is considered rogue by `cipherl` when 
-* an invalid challenge authentification is return by this node
+* an invalid challenge authentification is returned by this node
 * this node try to authenticate and is not recorded in known_hosts when  `add_host_key`=false
 
 ### Can a node be connected unauthenticated ?
